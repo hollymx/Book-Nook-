@@ -9,6 +9,9 @@ function App() {
         <h1> Team Introduction</h1>
         <h3> Laura Miller </h3>
         <p> My hobbies include travelling, hiking and reading! I love reading different genres of fiction and getting lost in a good book!</p>
+
+        <h3>Chloe Abbade</h3>
+        <p>Some of my favourite hobbies are reading, writing and gaming- anything that lets me dive into new worlds and stories. Fantasy is my favourite genre, and I love keeping track of what I've read (mostly so I can obsess over it later and recommend it to everyone I know).</p>
         <p>
           Edit <code>src/App.js</code> and save to reload.
         </p>
