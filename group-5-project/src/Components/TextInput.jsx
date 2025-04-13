@@ -42,5 +42,5 @@ id and name => Used to identify the field in forms
 value = {value} => binds it to the react state
 onchange = {onChange} => Updates the state as the user types
 placeholder => Optional helper text inside the box when it's empty
-className="input-field" => for custom CSS styling
+className="input-field" => for custom CSS styling */
 
