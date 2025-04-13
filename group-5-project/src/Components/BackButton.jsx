@@ -21,5 +21,5 @@ export default BackButton;
 
 This onClick={() => navigate(-1)} takes the user one step back in their browsing.
 
-aria-label="Go Back">  This is for accessibility purposes and will tell the screen reader what the button does. 
+aria-label="Go Back">  This is for accessibility purposes and will tell the screen reader what the button does. */
 
