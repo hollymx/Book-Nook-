@@ -6,6 +6,7 @@
 
 import React, {useState} from 'react'
 import TextInput from './TextInput' // Reusing the text input component
+import './BookSearch.css'
 
 function BookSearch() {
   const [query, setQuery] = useState('') // Holds the user's search
@@ -43,7 +44,7 @@ return (
     placeholder="Type a book title"
     />
 
-    <button onClick={handleSearch}>Search</button>
+    <button id="searchbutton" onClick={handleSearch}>Search</button>
 
     {/* This section shows the results of the search */}
     <div id="results">
