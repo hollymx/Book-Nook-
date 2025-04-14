@@ -39,6 +39,7 @@ return (
     name="BookSearch"
     value={query}
     onChange={(e) => setQuery(e.target.value)}
+    onEnter={handleSearch} // Allows user to search by pressing Enter key
     placeholder="Type a book title"
     />
 
