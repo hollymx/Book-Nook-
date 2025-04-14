@@ -1,6 +1,14 @@
 import './TextInput.css';
 
-function TextInput({label, name, type = 'text', value, onChange, placeholder}) {
+
+function TextInput({label, name, type = 'text', value, onChange, placeholder, onEnter}) {
+
+    function handleKeyDown(e) {
+        if (e.key === 'Enter' && onEnter) {
+            onEnter()
+        }
+    }
+    
     return (
         <div className="input-group"> 
             <label htmlFor={name} className="input=label"> {label} </label>
@@ -10,6 +18,7 @@ function TextInput({label, name, type = 'text', value, onChange, placeholder}) {
             name={name}
             value={value}
             onChange={onChange}
+            onKeyDown={handleKeyDown}
             placeholder={placeholder}
             className="input-field"
             />
