@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
-import TextInput from '/TextInput.jsx'
+import TextInput from './TextInput'
 
-function bookSearch() {
+function BookSearch() {
   const [query, setQuery] = useState('')
   const [books, setBooks] = useState([])
 
@@ -25,7 +25,7 @@ return (
   <div>
     <TextInput
     label="Search for a book"
-    name="bookSearch"
+    name="BookSearch"
     value={query}
     onChange={(e) => setQuery(e.target.value)}
     placeholder="Type a book title"
@@ -48,4 +48,4 @@ return (
 )
 }
 
-export default bookSearch
+export default BookSearch
