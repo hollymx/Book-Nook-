@@ -5,15 +5,28 @@
   .input-label {
     display: block;
     margin-bottom: 6px;
-    font-weight: bold;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+    color: #3E3E3E; /* Soft charcoal for label */
   }
   
   .input-field {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    padding: 12px 14px;
+    border: 2px solid #FFB6C1; /* light pink border */
+    border-radius: 12px;
     font-size: 1rem;
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fff0f5; /* v pale pink background */
+    color: #3E3E3E;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
-  /* Placeholder CSS we can change when we know what colour scheme we'd like */
+
+
+  .input-field:focus {
+    outline: none;
+    border-color: #FF4D94; /* Brighter pink focus */
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2); /* Subtle glow on focus */;
+  }
+
