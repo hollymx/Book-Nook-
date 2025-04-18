@@ -9,8 +9,8 @@ import { Link } from 'react-router-dom' // Importing the link from the react-rou
 
 function Button({label, to}) { // Passing arguments through where label = Sign Up & to = 'take to homepage'
     return (
-        <Link to={to}> // 
-            <button>{label}</button> 
+        <Link to={to}> 
+            <button>className="cta-button"{label}</button> 
         </Link>
     );
 }
