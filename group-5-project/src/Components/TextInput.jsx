@@ -2,7 +2,7 @@ import './TextInput.css';
 
 function TextInput({label, name, type = 'text', value, onChange, placeholder}) {
     return (
-        <div className="input-group"> 
+        <div className="input-group cta-button">
             <label htmlFor={name} className="input=label"> {label} </label>
             <input
             type={type}
