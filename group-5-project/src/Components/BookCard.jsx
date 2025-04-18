@@ -5,7 +5,7 @@ import {Link} from 'react-router-dom';
 function BookCard ({id, title, author, image}) { // Defines bookcard component and accepts props
     return (
         <Link to={`/book/${id}`} className="book-card-link"> 
-            <div className="book-card">
+            <div className="book-card book-card:hover">
                 <img src={image} alt={`Cover of ${title}`} className="book-cover" />
                 <div className="book-info">
                     <h3 className="book-title">{title}</h3>
@@ -25,5 +25,5 @@ export default BookCard;
 <div className="book-info"> => Container for the text info: title and author
 
 <h3 className="book-title">{title}</h3>
-                    <p className="book-author">{author}</p>     => Shows the title and author using props
+                    <p className="book-author">{author}</p>     => Shows the title and author using props */
 
