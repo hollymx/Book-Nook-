@@ -1,122 +1,140 @@
-# CFG-Group-5-Project
+# 📚 Group 5 Full-Stack Project – Reading & Book Tracker
 
-CREATE DATABASE IF NOT EXISTS bookapp;
+## 💡 Concept
 
-USE bookapp;
+A reading and book tracker web application that provides **insightful recommendations** based on your personal reading data. Users can:
 
-CREATE TABLE IF NOT EXISTS users (
+- Set reading goals
+- Join reading challenges
+- Track progress over time
+- Enjoy a literature-focused social media platform
+- Discover books via reviews, synopses, and personalised suggestions
 
-  user_id INT AUTO_INCREMENT PRIMARY KEY,
-  
-  username VARCHAR(50) UNIQUE NOT NULL,
-  
-  email VARCHAR(255) UNIQUE NOT NULL,
-  
-  password VARCHAR(50) NOT NULL,
+## 🎯 Target Audience
 
-  fav_genre VARCHAR(50) NOT NULL DEFAULT 'romance' //or make it ENUM('romance', 'fantasy' etc)
-  
-);
+- Avid readers and bookworms who love tracking their reading
+- Casual readers looking for tailored recommendations
+- Anyone browsing for book reviews and summaries
+- Book club members needing interactive tools
+- Schools/parents tracking children’s reading progress
 
-CREATE TABLE IF NOT EXISTS books (
+## 🛠️ Tools & Technologies
 
-  book_id INT AUTO_INCREMENT PRIMARY KEY,
-  
-  title VARCHAR(255) NOT NULL,
-  
-  author VARCHAR(255) NOT NULL,
-  
-  genre VARCHAR(50) // should this be linked to fav_genre in users somehow?
+- **Frontend**: React.js
+- **Backend**: Node.js
+- **Database**: MySQL (SQL)
+- **Design Tools**: Figma / Canva
+- **Communication**: Slack, Zoom
+- **Collaboration**: GitHub
 
-  description VARCHAR(1000),
+## 👥 Team Roles
 
-  cover_image VARCHAR(255), //URL
+| Area       | Team Members         |
+|------------|----------------------|
+| Frontend   | Laura, Chloe         |
+| Backend    | Tasmina, Nicole      |
+| Database   | Amy, Holly           |
 
-  publication_year INT(5)
-  
-);
+> Everyone is welcome to contribute across all areas to develop full-stack confidence.
 
-CREATE TABLE IF NOT EXISTS user_reads (
+## ⏳ Workflow
 
-  user_id INT,  
-  
-  book_id INT,   
+- Work will primarily take place in the evenings and weekends.
+- Team members are encouraged to support one another and stay flexible.
+- Regular updates will be communicated via Slack and commits tracked via GitHub.
 
-  status ENUM('to read', 'reading', 'read') NOT NULL DEFAULT 'to read',
-  
-  start_date DATE,
+---
 
-  end_date DATE,
+## ✨ Main Features
 
-  PRIMARY KEY (user_id, book_id),
-  
-  FOREIGN KEY (user_id) REFERENCES users(user_id),
+### 👤 User Profiles
+- Create accounts, sign in/out
+- Custom bio and photo
+- Set personal reading goals and favourite genres
 
-  FOREIGN KEY (book_id) REFERENCES books(book_id)
-  
-);
+### 📚 Book Tracking
+- TBR, Current Read, and Read shelves
+- Add/edit reading dates
+- Custom shelves
+- Track progress (page/percent)
+- Optional reading streak counter
+- Add notes to segments
+
+### 🔍 Recommendations
+- Search with filters
+- Personalised recs based on reading history
+- Explore discussion boards and book clubs
+
+### ⭐ Reviews
+- Ratings (traditional or unique styles)
+- Spoiler tags
+- Likes/comments on reviews
+- Friend visibility, updates, and buddy reads
+
+### 📊 Reading Goals & Analytics
+- Annual and monthly goals
+- Monthly TBR vs. actual reading
+- Year-end wrap-up
+- Genre, page, time averages, streaks
+
+### 🛠️ Additional Functionality
+- ISBN support & edition selection
+- API integration (e.g., Open Library or Google Books)
+- Wishlist and affiliate links
+
+---
+
+## 🔒 Technical Considerations
+
+- **Tech Stack**: React, Node.js, MySQL
+- **Scalability**: Designed with future growth in mind
+- **Data Privacy**: GDPR compliance, encrypted data storage
+- **API Scraping**: Under consideration for richer data
+
+## 🚀 Unique Features
+- Gamified reading (badges, milestones, streaks)
+- Aesthetic mood boards for favourite books
+- Private reading journals per user
+
+## ✅ Project Task Board
+
+### Front End
+- [ ] Design UI: fonts, colour palette, sizing
+- [ ] Responsive layout
+- [ ] Filtering tools (dropdowns, checkboxes, sliders)
+- [ ] Book cards/grid display
+- [ ] Reviews section
+- [ ] Auth UI: login/signup
+- [ ] Mobile and accessibility optimisation
+
+### Back End
+- [ ] RESTful API development
+- [ ] Auth logic (register/login)
+- [ ] Backend filtering logic
+- [ ] Frontend/backend API integration
+- [ ] Review/rating submission endpoints
+- [ ] Error handling and security
+
+### SQL
+- [ ] Schema design for users, books, reviews, filters
+- [ ] Efficient filtering queries
+- [ ] Indexing for performance
+- [ ] Backup and security setup
+
+---
+
+## 📅 Timeline
+
+| Task                | Status |
+|---------------------|--------|
+| Team setup          | ✅     |
+| Repo created        | ✅     |
+| Feature planning    | ✅     |
+| Member intros       | ✅     |
+| Frontend dev start  | ✅     |  
+| Backend dev start   | ⏳     |
+| Database schema     | ✅     |
+
+---
 
 
-CREATE TABLE IF NOT EXISTS reading_goals (
-
-  goal_id INT AUTO_INCREMENT PRIMARY KEY,  
-  
-  user_id INT,  
-
-  goal_number INT(4),
-  
-  books_read INT(4) DEFAULT 0,
-  
-  FOREIGN KEY (user_id) REFERENCES users(user_id)
-  
-);
-
-CREATE TABLE IF NOT EXISTS reviews (
-
-  review_id INT AUTO_INCREMENT PRIMARY KEY,  
-  
-  user_id INT,  
-
-  book_id INT,   
-
-  rating INT(1) DEFAULT 0, //not sure how to do this? Not sure how to make it 1-5 only
-  
-  review VARCHAR(500),
-  
-  review_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-
-  FOREIGN KEY (user_id) REFERENCES users(user_id)
-
-  FOREIGN KEY (book_id) REFERENCES books(book_id)
-  
-);
-
-CREATE TABLE IF NOT EXISTS recommendations (
-
-  recommendation_id INT AUTO_INCREMENT PRIMARY KEY,  
-  
-  user_id INT,   
-
-  book_id INT,   
-
-  FOREIGN KEY (user_id) REFERENCES users(user_id)
-
-  FOREIGN KEY (book_id) REFERENCES books(book_id)
-  
-);
-
-CREATE TABLE IF NOT EXISTS filter (
-
-  filter_id INT AUTO_INCREMENT PRIMARY KEY,  
-  
-  user_id INT,   
-
-  genre VARCHAR(50), //or should this be ENUM and set filters will i change all to varchar? Should it be linked books table?
-  
-  author VARCHAR(255),
-  
-  publication_year INT(4),
-
-  FOREIGN KEY (user_id) REFERENCES users(user_id)
-  
-);
