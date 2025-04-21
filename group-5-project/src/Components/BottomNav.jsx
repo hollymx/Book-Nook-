@@ -44,6 +44,7 @@ export default function LabelBottomNavigation() {
   return (
     <BottomNavigation 
     sx={{ 
+        pb: 7,
         width: '100%',
         position: 'fixed',
         bottom: 0,
