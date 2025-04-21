@@ -30,17 +30,31 @@ const theme = createTheme({
         fontFamily: '"Quicksand", "Arial", sans-serif',
         h1: {
             fontFamily: '"Playfair Display", serif',
+            fontSize: '3rem',
+            fontWeight: '700',
 
         },
         h2: {
             fontFamily: '"Playfair Display", serif',
+            fontSize: '2.25rem',
+            fontWeight: '600',
         },
              h3: { fontFamily: '"Playfair Display", serif',
+                fontSize: '1.75rem',
+                fontWeight: '600',
+        },
+
+        body: {
+            fontFamily: '"Quicksand, sans-serif',
+            fontSize: '1rem',
+            fontWeight: '400',
         },
         
         button: {
             fontFamily: '"Shadows Into Light", cursive',
             fontWeight: 600,
+            fontSize: '0.9rem',
+            textTransform: 'none',
         },
     
     },
