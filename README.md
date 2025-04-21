@@ -130,14 +130,11 @@ A reading and book tracker web application that provides **insightful recommenda
 | Team setup          | ✅     |
 | Repo created        | ✅     |
 | Feature planning    | ✅     |
-| Member intros       | ⏳     |
-| Frontend dev start  | ⏳     |
+| Member intros       | ✅     |
+| Frontend dev start  | ✅     |  
 | Backend dev start   | ⏳     |
-| Database schema     | ⏳     |
+| Database schema     | ✅     |
 
 ---
 
-## 🙌 Meet the Team
-
-Stay tuned for introductions in the `App.js` file!
 
