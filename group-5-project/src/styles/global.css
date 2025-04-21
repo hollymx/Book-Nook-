@@ -20,3 +20,9 @@ body {
     letter-spacing: 0.5px;
     color: #FF4D94; /* Millennial Pink accent */
   }
+
+  body, html {
+    height: 100%;
+    overflow-y:auto;
+  }
+  /* Ensuring layouts allow scrolling
