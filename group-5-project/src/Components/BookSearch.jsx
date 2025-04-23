@@ -5,13 +5,15 @@
  */
 
 import React, {useState} from 'react'
+import {useNavigate} from 'react-router-dom'
 import TextInput from './TextInput' // Reusing the text input component
 import './BookSearch.css'
 import SynopsisBox from './SynopsisBox' //Implementing synopsis box component to display description
 
-function BookSearch() {
+function BookSearch({showResultsOnly = false}) {
   const [query, setQuery] = useState('') // Holds the user's search
   const [books, setBooks] = useState([]) // Stores the results from the Google Books API
+  const navigate = useNavigate()
 
   // This function runs when the user clicks the Search button
   function handleSearch() {
@@ -19,12 +21,10 @@ function BookSearch() {
     fetch(`https://www.googleapis.com/books/v1/volumes?q=${query}`)
     .then(res => res.json())
     .then(data => {
+      setBooks(data.items || [])
       // Updates state with books returned from search
-      if (data.items) {
-        setBooks(data.items)
-      } else {
-        // If no books found, clears the results
-        setBooks([])
+      if (!showResultsOnly) {
+        navigate('/search-results', {state: {books:data.items || [], query}})
       }
       })
       .catch(err => {
@@ -44,27 +44,25 @@ return (
     onEnter={handleSearch} // Allows user to search by pressing Enter key
     placeholder="Type a book title"
     />
-
-    <button id="searchbutton" onClick={handleSearch}>Search</button>
+    {!showResultsOnly && (
+     <button id="searchbutton" onClick={handleSearch}>Search</button> 
+    )}
 
     {/* This section shows the results of the search */}
-    <div id="results">
-      {books.map((book) => (
-        <div key={book.id}>
-          <h4>{book.volumeInfo.title}</h4>
-
-          {/* Displays the author(s) if available */}
-          <p>{book.volumeInfo.authors ? book.volumeInfo.authors.join(', ') : 'Unknown author'}</p>
-
-          {/* Displays the book cover if there's an image available */}
-          {book.volumeInfo.imageLinks && (
-            <img src={book.volumeInfo.imageLinks.thumbnail} alt = "Book cover" />
-          )}
-              {/* Displays the book synopsis if available */}
-          <SynopsisBox description={book.volumeInfo.description}/>
-          </div>
-        ))}
-          </div>
+    {showResultsOnly && (
+        <div id="results">
+          {books.map((book) => (
+            <div key={book.id}>
+              <h4>{book.volumeInfo.title}</h4>
+              <p>{book.volumeInfo.authors ? book.volumeInfo.authors.join(', ') : 'Unknown author'}</p>
+              {book.volumeInfo.imageLinks && (
+                <img src={book.volumeInfo.imageLinks.thumbnail} alt="Book cover" />
+              )}
+              <SynopsisBox description={book.volumeInfo.description} />
+            </div>
+          ))}
+        </div>
+      )}
           </div>
 )
 }

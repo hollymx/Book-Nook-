@@ -10,13 +10,14 @@ place-self: center;
 #searchbutton {
   width: 90px;
   height: 30px;
-  font-family: 'Literata', serif;
-  font-weight: 800;
-  font-size: 16px;
+  font-family: 'Shadows Into Light', cursive;
+  font-weight: 600;
+  font-size: 1rem;
   background-color: #6eb177;
-  color: #FAF4E8;
+  color: #fff0f5;
   border-radius: 6px;
   border-color: #6eb177;
+  text-align: center;
 }
 
 
