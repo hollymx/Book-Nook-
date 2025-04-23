@@ -7,6 +7,7 @@
 import React, {useState} from 'react'
 import TextInput from './TextInput' // Reusing the text input component
 import './BookSearch.css'
+import SynopsisBox from './SynopsisBox' //Implementing synopsis box component to display description
 
 function BookSearch() {
   const [query, setQuery] = useState('') // Holds the user's search
@@ -60,7 +61,7 @@ return (
             <img src={book.volumeInfo.imageLinks.thumbnail} alt = "Book cover" />
           )}
               {/* Displays the book synopsis if available */}
-          <p>{book.volumeInfo.description || 'No synopsis available.'}</p>
+          <SynopsisBox description={book.volumeInfo.description}/>
           </div>
         ))}
           </div>
