@@ -2,23 +2,16 @@ import React from 'react';
 import {useLocation} from 'react-router-dom'
 import BookSearch from '../../Components/BookSearch'// 
 import SynopsisBox from '../../Components/SynopsisBox'
-import TextInput from '../../Components/TextInput';
-import { Container, Typography, Box } from '@mui/material'
 
 function SearchResultsPage() {
   const location = useLocation()
-  const {books = [], query = ''} = location.state || []
+  const {books = []} = location.state || []
   
   return (
-    <div>
-      <div style={{ position: 'absolute', top: 20, left: 20 }}>
-        <TextInput
-          label="Search"
-          name="searchAgain"
-          value={query}
-          placeholder="Search again..."
-        />
-      </div>
+      <div style={{ padding: '20px' }}>
+    <div style={{ marginBottom: '5px' }}>
+      <BookSearch />
+    </div>
 
       <div id="results">
         {books.map((book) => (

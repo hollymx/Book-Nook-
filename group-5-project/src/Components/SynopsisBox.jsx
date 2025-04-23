@@ -12,14 +12,14 @@ const toggleExpanded = () => {
   setIsExpanded(!isExpanded)
 }
 
-const preview = description.slice(0, 300)
+const preview = description.slice(0, 150)
 
 return (
   <div className='synopsis'>
     <p>
       {isExpanded ? description : `${preview}...`}
     </p>
-    <button onclick={toggleExpanded} className='toggle-button'>
+    <button onClick={toggleExpanded} className='toggle-button'>
       {isExpanded ? 'Show less' : 'Read more'}
     </button>
   </div>
