@@ -2,8 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { ThemeProvider } from '@mui/material/styles';
-import { CssBaseline } from '@mui/material/CssBaseline'; // Normalises and resets MUI styling
-import theme from './CustomTheme';
+import  CssBaseline  from '@mui/material/CssBaseline'; // Normalises and resets MUI styling
+import theme from './Components/CustomTheme';
+
+import SearchPage from './Pages/Search/search-page';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
