@@ -1,0 +1,29 @@
+import React, {useState} from 'react'
+import './SynopsisBox.css'
+
+function SynopsisBox({ description }) {
+  const [isExpanded, setIsExpanded] = useState(false)
+
+if (!description) {
+  return <p>No synopsis available.</p>
+}
+
+const toggleExpanded = () => {
+  setIsExpanded(!isExpanded)
+}
+
+const preview = description.slice(0, 300)
+
+return (
+  <div className='synopsis'>
+    <p>
+      {isExpanded ? description : `${preview}...`}
+    </p>
+    <button onclick={toggleExpanded} className='toggle-button'>
+      {isExpanded ? 'Show less' : 'Read more'}
+    </button>
+  </div>
+)
+}
+
+export default SynopsisBox
