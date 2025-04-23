@@ -59,6 +59,8 @@ return (
           {book.volumeInfo.imageLinks && (
             <img src={book.volumeInfo.imageLinks.thumbnail} alt = "Book cover" />
           )}
+              {/* Displays the book synopsis if available */}
+          <p>{book.volumeInfo.description || 'No synopsis available.'}</p>
           </div>
         ))}
           </div>
