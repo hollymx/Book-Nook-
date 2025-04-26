@@ -1,0 +1,39 @@
+.synopsis-box {
+  background-color: #FAF4E8; 
+  padding: 1rem;
+  border-radius: 10px;
+  color: #3E3E3E; /* main text */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-family: 'Quicksand', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.synopsis-box p {
+  margin-bottom: 0.5rem;
+}
+
+.toggle-button {
+  background: none;
+  border: none;
+  color: #FF4D94;
+  font-family: 'Shadows Into Light', cursive;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.toggle-button:hover {
+  color: #FFAACC; 
+}
+
+.toggle-button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 0.3s;
+}

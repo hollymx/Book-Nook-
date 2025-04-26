@@ -1,23 +1,21 @@
 #results {
-display: grid;
-grid-template-columns: repeat(4,1fr);
-row-gap: 20px;
-column-gap: 20px;
-padding: 3rem;
-place-self: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 1.5rem; 
+  padding: 2rem;
+  justify-items: center;
 }
 
 #searchbutton {
   width: 90px;
   height: 30px;
-  font-family: 'Literata', serif;
-  font-weight: 800;
-  font-size: 16px;
+  font-family: 'Shadows Into Light', cursive;
+  font-weight: 600;
+  font-size: 1rem;
   background-color: #6eb177;
-  color: #FAF4E8;
+  color: #fff0f5;
   border-radius: 6px;
   border-color: #6eb177;
+  text-align: center;
 }
 
-
-/* Placeholder CSS: to be changed when we have decided on scheme etc */

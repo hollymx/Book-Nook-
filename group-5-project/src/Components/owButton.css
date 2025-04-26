@@ -1,0 +1,19 @@
+.button {
+    background-color: #FFB6C1; /* Light pink background */
+    color: #3E3E3E; /* Soft charcoal text for readability */
+    padding: 10px 20px;
+    border: 2px solid #FF4D94; /* Brighter pink border for accent */
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Shadows Into Light', cursive;
+    transition: all 0.3s ease;
+  }
+  
+  .button:hover {
+    background-color: #FF4D94; /* Darker pink on hover */
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2); 
+  }
+  
