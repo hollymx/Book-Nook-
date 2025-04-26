@@ -10,7 +10,17 @@ function SearchPage() {
       </Typography>
       
       {/* Box for spacing and alignment */}
-      <Box display="flex" justifyContent="center" sx={{ marginBottom: 4 }}>
+      <Box display="flex"
+      justifyContent="center"
+      alignItems="center"
+      flexDirection="column"
+      sx={{
+        marginBottom: 4,
+        padding: 2,
+        backgroundColor: 'background.paper',
+        borderRadius: 2,
+        boxShadow: 3,
+        }}>
         <BookSearch /> 
       </Box>
     </Container>
