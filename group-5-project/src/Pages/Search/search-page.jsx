@@ -1,12 +1,15 @@
+//This page enables users to search for books by title, author etc
+
 import React from 'react';
-import BookSearch from '../../Components/BookSearch'; // 
+import BookSearch from '../../Components/BookSearch'; // Import BookSearch component
 import { Container, Typography, Box } from '@mui/material'; // Import MUI components
+import BottomNav from '../../Components/BottomNav'; //Import bottom nav buttons component
 
 function SearchPage() {
   return (
     <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
       <Typography variant="h1" align="center" gutterBottom>
-        Search for Books
+        Find Your Next Read
       </Typography>
       
       {/* Box for spacing and alignment */}
@@ -23,6 +26,7 @@ function SearchPage() {
         }}>
         <BookSearch /> 
       </Box>
+      <BottomNav />
     </Container>
   );
 }
