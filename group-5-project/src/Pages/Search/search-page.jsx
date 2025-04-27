@@ -17,31 +17,39 @@ export default function SearchPage() {
     <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
       <Box
       sx={{
-        backgroundColor: '#ffffff',
+        display: 'flex',
+        textAlign: 'left',
         padding: '1rem',
         borderRadius: '10px',
-        textAlign: 'center',
+        textAlign: 'left',
         marginBottom: '2rem',
-        boxShadow: 3
+        flexDirection: 'row',
+        alignItems: 'center'
       }}
       >
-        <BookIcon sx={{ marginRight: '10px', color: '#6eb177' }} />
+        <BookIcon sx={{ fontSize: 50, marginRight: 2, color: '#6eb177' }} />
         <Typography
-        variant="h3"
+        variant="h2"
+        sx={{
+        borderBottom: '4px solid #6eb177',
+          paddingBottom: '4px',
+          width: '100%'
+        }}
         >
           BookNook
           </Typography>
       </Box>
 
-      <Typography variant="h2" align="center" gutterBottom>
-        Find Your Next Read
+      <Typography variant="h3" align="left" gutterBottom>
+        Find Your Next Favourite Book
       </Typography>
       
       {/* Box for spacing and alignment */}
       <Box display="flex"
-      justifyContent="center"
-      alignItems="center"
-      flexDirection="column"
+      justifyContent="space-between"
+      alignItems="flex-start"
+      flexDirection="row"
+      flexWrap="wrap"
       sx={{
         marginBottom: 4,
         padding: 2,
@@ -49,8 +57,12 @@ export default function SearchPage() {
         borderRadius: 2,
         boxShadow: 3,
         }}>
+          <Box sx={{ flex: 1, marginRight: 2 }}>
           <FilterPanel filters={filters} setFilters={setFilters} />
-        <BookSearch /> 
+          </Box>
+          <Box sx={{ flex: 2}}>
+        <BookSearch />
+        </Box>
       </Box>
       <BottomNav />
     </Container>
