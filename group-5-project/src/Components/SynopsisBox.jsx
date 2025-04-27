@@ -1,3 +1,5 @@
+/*This component fetches the description from the API data and styles it in its own box. The box can be expanded to read more or collapsed to show less*/
+
 import React, {useState} from 'react'
 import './SynopsisBox.css'
 import AddToTBRButton from './AddToTBRButton'

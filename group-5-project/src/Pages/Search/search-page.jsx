@@ -6,6 +6,7 @@ import { Container, Typography, Box } from '@mui/material'; // Import MUI compon
 import BookIcon from '@mui/icons-material/Book'; //Import book icon
 import BottomNav from '../../Components/BottomNav'; //Import bottom nav buttons component
 import FilterPanel from '../../Components/FilterPanelSearch'; //Import FilterSearch component
+import InspoButton from '../../Components/InspoButton'; //Import inspiration button component
 
 export default function SearchPage() {
   const [filters, setFilters] = useState({
@@ -24,7 +25,7 @@ export default function SearchPage() {
         textAlign: 'left',
         marginBottom: '2rem',
         flexDirection: 'row',
-        alignItems: 'center'
+        alignItems: 'center',
       }}
       >
         <BookIcon sx={{ fontSize: 50, marginRight: 2, color: '#6eb177' }} />
@@ -64,7 +65,10 @@ export default function SearchPage() {
         <BookSearch />
         </Box>
       </Box>
+      <InspoButton />
+      <Box sx={{marginTop: 'auto'}}>
       <BottomNav />
+      </Box>
     </Container>
   );
 }
