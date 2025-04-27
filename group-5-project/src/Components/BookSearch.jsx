@@ -37,12 +37,12 @@ function BookSearch({showResultsOnly = false}) {
 return (
   <div>
     <TextInput
-    label="Search for a book"
+    label="Search books"
     name="BookSearch"
     value={query}
     onChange={(e) => setQuery(e.target.value)}
     onEnter={handleSearch} // Allows user to search by pressing Enter key
-    placeholder="Type a book title"
+    placeholder="Enter a title, author, or keyword..."
     />
     {!showResultsOnly && (
      <button id="searchbutton" onClick={handleSearch}>Search</button> 
