@@ -4,9 +4,9 @@ import BookSearch from '../../Components/BookSearch'
 import { Container, Typography, Box } from '@mui/material'
 import BookIcon from '@mui/icons-material/Book'
 import BottomNav from '../../Components/BottomNav'
-import FilterPanel from '../../Components/FilterPanelSearch'
 import SynopsisBox from '../../Components/SynopsisBox'
 import BackButton from '../../Components/BackButton'
+import ReviewBox from '../../Components/ReviewBox'
 
 export default function BookInfoPage() {
   const location = useLocation()
@@ -101,6 +101,15 @@ export default function BookInfoPage() {
           </Box>
         </Box>
         
+      <Box sx={{
+        backgroundColor: '#ffffff',
+        borderRadius: 2,
+        boxShadow: 3,
+        padding: 1
+        }}>
+        <ReviewBox />
+      </Box>
+
       <Box sx={{marginTop: 'auto'}}>
       <BottomNav />
       </Box>
