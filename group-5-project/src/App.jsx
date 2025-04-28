@@ -8,6 +8,7 @@ function App() {
     <Router>
 
       <Routes>
+      <Route path="/Home" element={<HomePage />} />
         <Route path="/" element={<SearchPage />} />
         <Route path="/search-results" element={<SearchResultsPage />} />
       </Routes>

@@ -22,8 +22,8 @@ function HomePage() {
         </Container>
 
 <Grid container spacing={2}>
-    {booksData.map((book) => (
-        <Grid item xs={2} key={book.id}>
+    {BooksLibrary.map((book) => (
+        <Grid item xs={4} key={book.id}>
             <BookCard
             id={book.id}
             title={book.title}
