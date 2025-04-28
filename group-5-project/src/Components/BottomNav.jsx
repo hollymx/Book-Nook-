@@ -15,7 +15,7 @@ export default function LabelBottomNavigation() {
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
-  };
+  
 
   // Navigate based on selection. Used switch statements for cleaner, concise code. Put in 'break' to prevent system from running all of the code
 
@@ -38,8 +38,8 @@ export default function LabelBottomNavigation() {
         default:
         break;
   }
-
-  };
+};
+  
 
   return (
     <BottomNavigation 
@@ -82,6 +82,6 @@ export default function LabelBottomNavigation() {
 
     </BottomNavigation>
   );
-
+}
   // Allocated positioning using the custom sx feature. Ensured fixed position & will stack on top of the other elements of the page. 
 
