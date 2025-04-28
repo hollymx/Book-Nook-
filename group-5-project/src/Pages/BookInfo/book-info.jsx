@@ -6,6 +6,7 @@ import BookIcon from '@mui/icons-material/Book'
 import BottomNav from '../../Components/BottomNav'
 import FilterPanel from '../../Components/FilterPanelSearch'
 import SynopsisBox from '../../Components/SynopsisBox'
+import BackButton from '../../Components/BackButton'
 
 export default function BookInfoPage() {
   const location = useLocation()
@@ -58,13 +59,48 @@ export default function BookInfoPage() {
         <BookSearch />
         </Box>
       </Box>
-      <Box sx={{ padding: 4}}>
-        <Typography variant="h3">{book.volumeInfo.title}</Typography>
-        <Typography variant="h5">by {book.volumeInfo.authors?.join(', ')}</Typography>
-        {book.volumeInfo.imageLinks?.thumbnail && (
-        <img src ={book.volumeInfo.imageLinks.thumbnail} alt={book.volumeInfo.title} style= {{marginTop: '20px'}} /> )}
+    
+      <Box sx={{
+        padding: 4,
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: 4,
+        flexWrap: 'wrap',
+        }}>
+
+       <Box
+       sx= {{
+        flex: 1,
+        minWidth: '300px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start'
+        }}
+        >
+        <BackButton /> 
+        
+        <Box sx={{marginTop: 4, width: '100%'}}>
         <SynopsisBox description={book.volumeInfo.description} />
+        </Box>
       </Box>
+      
+        <Box
+        sx={{
+          flex:1,
+          minWidth: '300px',
+          textAlign: 'center'
+          }}
+          >
+          <Typography variant="h3" sx={{marginBottom: 2}}>{book.volumeInfo.title}</Typography>
+          <Typography variant="h5" sx={{marginBottom: 4}}>by {book.volumeInfo.authors?.join(', ')}</Typography>
+          {book.volumeInfo.imageLinks?.thumbnail && (
+          <img src ={book.volumeInfo.imageLinks.thumbnail}
+          alt={book.volumeInfo.title}
+          style= {{width: '100%', maxWidth: '150px', height: 'auto', borderRadius: '8px'}}/>
+          )}
+          </Box>
+        </Box>
+        
       <Box sx={{marginTop: 'auto'}}>
       <BottomNav />
       </Box>
