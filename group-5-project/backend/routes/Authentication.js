@@ -1,0 +1,114 @@
+const express = require('express');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const PORT = 5000;
+const mysql = require('mysql2');
+require('dotenv').config();
+
+
+const app = express();
+
+//tells app to use json
+app.use(express.json());
+
+// create a mysql connection pool
+const pool = mysql.createPool({
+    host: process.env.db_host,
+    user: process.env.db_user,
+    password: process.env.db_password,
+    database: process.env.db_name,
+    
+});
+
+const jwt_secret_key = process.env.jwt_key
+
+// create a JSON web token
+function generateToken(user) {
+    return jwt.sign(
+      { id: user.id, email: user.email },
+      process.env.jwt_key,
+      { expiresIn: '7 days' }
+    );
+  }
+  
+
+app.listen(PORT, () => {
+    console.log(`BookNook server is running on port ${PORT}`);
+  });
+
+// signing up as a new user
+app.post('/register', (req, res) => {
+    const { username, email, password } = req.body;
+    //checking to see if a user already exists
+    try {
+      const [existingEmail] = pool.query('SELECT * FROM users WHERE email = ?', [email]);
+      if (existingEmail.length > 0) {
+        return res.status(406).json({ message: 'This email address already has a registered account' });
+      }
+      
+      // hashing the password using bcrypt
+      const hashedPassword = bcrypt.hash(password, 8);
+      pool.query(
+        'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)',
+        [username, email, hashedPassword]
+      );
+      
+      //registration error handling
+      res.status(201).json({ message: 'New user created successfully' });
+    } catch (err) {
+      console.error('Problem registering:', err);
+      res.status(501).json({ message: 'Uh oh. Error during registration' });
+    }
+  });
+  
+  // login
+  app.post('/login', (req, res) => {
+    const { email, password } = req.body;
+    try {
+        const [users] = pool.query(
+            'SELECT * FROM users WHERE email = ?', 
+            [email]
+          );
+      
+          if (users.length === 0) {
+            return res.status(400).json({ message: 'Invalid input, try again.' });
+          }
+      
+          const user = users[0];
+
+          const passwordMatch = bcrypt.compare(password, user.password_hash);
+        if (!passwordMatch) {
+            return res.status(401).json({ message: 'Wrong password' });
+    }
+  
+      
+      //creating a JWT token to prove user is logged in
+      const token = generateToken(user);
+      res.json({ token, user: { id: user.id, email: user.email, username: user.username } });
+    } catch (err) {
+      console.error('Login error:', err);
+      res.status(500).json({ message: 'Server error during login' });
+    }
+  });
+  
+  // Resetting the password 
+  app.post('/reset-password', (req, res) => {
+    const { email, newPassword } = req.body;
+    try {
+      const hashedPassword = bcrypt.hash(newPassword, 8);
+      const [result] = pool.query(
+        'UPDATE users SET password_hash = ? WHERE email = ?',
+        [hashedPassword, email]
+      );
+  
+     
+      
+      res.json({ message: 'Password was reset successfully!' });
+    } catch (err) {
+      console.error('Error in resetting password:', err);
+      res.status(501).json({ message: 'Error during password reset' });
+    }
+  });
+  
+  
+  
