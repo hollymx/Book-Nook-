@@ -26,6 +26,8 @@ function LogIn() {
         placeholder={`Enter Password Here`}
         </TextInput>
 
+        <Button>label={`Log In`} to={'/'}</Button>
+
         </Container>
 
     );
