@@ -46,7 +46,7 @@ function HomePage() {
             What Would You Like To Read?
         </Typography>
         <Box display="flex" justifyContent="center">
-            <Button label="Explore" to="/SearchPage" />
+            <Button label="Explore" to="/Search" />
             </Box>
     </Container>
     </Box>
