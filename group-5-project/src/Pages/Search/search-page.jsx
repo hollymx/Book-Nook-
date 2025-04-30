@@ -66,7 +66,9 @@ export default function SearchPage() {
         </Box>
       </Box>
       <InspoButton />
-      
+      <Box sx={{marginTop: 'auto'}}>
+      <BottomNav />
+      </Box>
     </Container>
   );
 }
