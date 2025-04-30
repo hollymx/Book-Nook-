@@ -1,11 +1,11 @@
-import atmosphereCover from '../../Assets/Atmosphere.png';
-import onyxStormCover from '../../Assets/onyx-storm-book-cover.avif';
-import sunriseReapingCover from '../../Assets/sunrise.png';
-import beautifulLifeCover from '../../Assets/BeautifulLife.png';
-import theCrashCover from '../../Assets/The Crash.png';
-import deepEndCover from '../../Assets/DeepEnd.png';
-import uglyCover from '../../Assets/BeautifulUgly.png';
-import rememberCover from '../../Assets/RememberMe.png';
+import atmosphereCover from '../Assets/Atmosphere.png';
+import onyxStormCover from '../Assets/onyx-storm-book-cover.avif';
+import sunriseReapingCover from '../Assets/sunrise.png';
+import beautifulLifeCover from '../Assets/BeautifulLife.png';
+import theCrashCover from '../Assets/TheCrash.png';
+import deepEndCover from '../Assets/DeepEnd.png';
+import uglyCover from '../Assets/BeautifulUgly.png';
+import rememberCover from '../Assets/RememberMe.png';
 
 
 const BooksLibrary = [
