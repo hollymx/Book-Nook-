@@ -1,0 +1,24 @@
+.spice-rating {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* The above aligns the chilli items, so they sit next to each other with uniform spacing. */
+
+.chilli-pepper {
+    width: 30px;
+    height: auto;
+    opacity: 0.3;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+
+}
+
+/* Each pepper is semi transparent by default. */
+
+.chilli-pepper.active {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* If the pepper is active, it becomes fully visible and slightly larger to stand out.  */
