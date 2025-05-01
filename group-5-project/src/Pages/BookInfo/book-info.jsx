@@ -48,6 +48,13 @@ function BookInfo() {
             </Grid>
         </Grid>
 
+        <Box mt={4}>
+          <Typography variant="h5" gutterBottom>Synopsis</Typography>
+          <Typography variant="body1">
+            {book.synopsis || 'No synopsis available for this book.'}
+          </Typography>
+        </Box>
+
         <Box mt={4} display="flex" justifyContent="center">
             <InspoButton />
         </Box>
