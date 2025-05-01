@@ -62,15 +62,15 @@ function BookInfo() {
             {book.title}
         </Typography>
 
-        <Grid container spacing={4} alignItems="center">
-            <Grid item xs={12} md={6}>
+        <Grid container spacing={4}>
+            <Grid item xs={12} md={3}>
                 <Box display="flex" flexDirection="column" gap={2}>
                     <BackButton />
                     <AddToTBRButton />
                 </Box>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid item xs={12} md={4}>
                 <Box
                 component="img"
                 src={book.image}
@@ -79,14 +79,16 @@ function BookInfo() {
                 />
 
             </Grid>
-        </Grid>
+        
 
-        <Box mt={4}>
+        <Grid item xs={12} md={5}>
           <Typography variant="h5" gutterBottom>Synopsis</Typography>
           <Typography variant="body1">
             {book.synopsis || 'No synopsis available for this book.'}
           </Typography>
-        </Box>
+        </Grid>
+        </Grid>
+    
 
         <Box mt={4} display="flex" justifyContent="center">
             <InspoButton />
