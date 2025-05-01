@@ -7,10 +7,10 @@ import './Reusable-Button.css';
 
 import { Link } from 'react-router-dom' // Importing the link from the react-router-dom. 
 
-function Button({label, to}) { // Passing arguments through where label = Sign Up & to = 'take to homepage'
+function Button({label, to, className}) { // Passing arguments through where label = Sign Up & to = 'take to homepage'
     return (
         <Link to={to}> 
-            <button>className="cta-button"{label}</button> 
+            <button className="button">{label}</button> 
         </Link>
     );
 }

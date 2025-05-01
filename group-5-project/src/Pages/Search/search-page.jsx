@@ -4,7 +4,7 @@ import React, {useState} from 'react';
 import BookSearch from '../../Components/BookSearch'; // Import BookSearch component
 import { Container, Typography, Box } from '@mui/material'; // Import MUI components
 import BookIcon from '@mui/icons-material/Book'; //Import book icon
-
+import LabelBottomNavigation from '../../Components/BottomNav';
 import FilterPanel from '../../Components/FilterPanelSearch'; //Import FilterSearch component
 import InspoButton from '../../Components/InspoButton'; //Import inspiration button component
 
@@ -67,7 +67,7 @@ export default function SearchPage() {
       </Box>
       <InspoButton />
       <Box sx={{marginTop: 'auto'}}>
-      <BottomNav />
+      <LabelBottomNavigation />
       </Box>
     </Container>
   );
