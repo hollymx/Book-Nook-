@@ -1,32 +1,81 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import TextInput from '../../Components/TextInput';
-import Button from '../..Components/Reusable-Button';
-import { Container, Box, Typography } from '@mui/material';
+import Button from '../../Components/Reusable-Button';
+import { Container, Box, Typography, Checkbox, FormControlLabel, Alert } from '@mui/material';
 import theme from '../../Components/CustomTheme';
-
+import { useNavigate } from 'react-router-dom';
 
 
 function LogIn() {
-    return (
 
-        <Container>
+    const navigate = useNavigate();
+   
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [rememberMe, setRememberMe] = useState(false);
+    const [error, setError] = useState('');
 
-        <TextInput> 
-        label={Username}
-        name={Username} 
-        type={text}
-        placeholder={`Enter Username Here`}
-        </TextInput>
+    const handleLogin = () => {
+        if (!email || !password) {
+            setError('Both Email and Password is Required');
+            return;
+        }
+
+        // Error handling above if email and password is not entered
+
+        setError('');
+        console.log('Logging in with:', { email, password, rememberMe });
+        navigate('/');
+
+        // After successful log in, redirecting to homepage on the condition that the email and password is correct.
+ };
+        return (
+
+        <Container maxWidth="sm" sx={{ mt: 4}}>
+            <Typography variant="h4" align='center' gutterBottom>
+                Log In
+            </Typography>
+
+            <Box display="flex" flexDirection="column" gap={2}>
+                {error && <Alert severity="error">{error}</Alert>}
+
+
+
+            
+        <TextInput
+        label="Email Address"
+        name="email"
+        type="text"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="Enter Email Address Here"
+        />
         
-        <TextInput>
-        label={Password}
-        name={Password}
-        type={text}
-        placeholder={`Enter Password Here`}
-        </TextInput>
+        <TextInput
+        label="Password"
+        name="password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="Enter Password Here"
+        />
 
-        <Button>label={`Log In`} to={'/'}</Button>
+        <FormControlLabel
+        control={
+            <Checkbox
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
+            color="primary"
+            />
+        }
+
+        label="Remember Me"
+
+        />
+
+        <Button label="Log In" onClick={handleLogin} />
+
+        </Box>
 
         </Container>
 
