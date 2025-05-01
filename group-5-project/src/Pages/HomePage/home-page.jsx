@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline } from '@mui/material';
+import BookIcon from '@mui/icons-material/Book';
 import BookCard from '../../Components/BookCard';
 import BookSearch from '../../Components/BookSearch';
 import Button from '../../Components/Reusable-Button';
@@ -12,9 +13,37 @@ function HomePage() {
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline />
-            <Box sx={{ pb: 8 }}>
 
-        <BookSearch />
+        <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
+      <Box
+      sx={{
+        display: 'flex',
+        textAlign: 'left',
+        padding: '1rem',
+        borderRadius: '10px',
+        textAlign: 'left',
+        marginBottom: '2rem',
+        flexDirection: 'row',
+        alignItems: 'center',
+      }}
+      >
+        <BookIcon sx={{ fontSize: 50, marginRight: 2, color: '#6eb177' }} />
+        <Typography
+        variant="h2"
+        sx={{
+        borderBottom: '4px solid #6eb177',
+          paddingBottom: '4px',
+          width: '100%'
+        }}
+        >
+          BookNook
+          </Typography>
+      </Box>
+      </Container>
+
+      <Box sx={{ pb: 8 }}>
+
+<BookSearch />
 
         <Container>
             <Typography variant='h4' align='center' gutterBottom>

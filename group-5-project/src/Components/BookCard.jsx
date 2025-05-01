@@ -1,11 +1,12 @@
 import './BookCard.css'
 
+
 import {Link} from 'react-router-dom';
 
 function BookCard ({id, title, author, image}) { // Defines bookcard component and accepts props
     return (
         <Link to={`/book/${id}`} className="book-card-link"> 
-            <div className="book-card book-card:hover">
+            <div className="book-card">
                 <img src={image} alt={`Cover of ${title}`} className="book-cover" />
                 <div className="book-info">
                     <h3 className="book-title">{title}</h3>
