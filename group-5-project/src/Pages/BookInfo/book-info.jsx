@@ -1,12 +1,15 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline } from '@mui/material';
+import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline, } from '@mui/material';
+import BookIcon from '@mui/icons-material/Book';
 import AddToTBRButton from "../../Components/AddToTBRButton";
 import BaseLayout from "../../Context/BaseLayout";
 import BooksLibrary from '../../Utils/DisplayBooksForHomepage';
 import BackButton from '../../Components/BackButton';
 import theme from '../../Components/CustomTheme';
 import InspoButton from '../../Components/InspoButton';
+import BookSearch from '../../Components/BookSearch';
+
 
 function BookInfo() {
 
@@ -23,6 +26,36 @@ function BookInfo() {
         <CssBaseline />
         <BaseLayout />
 
+        <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
+      <Box
+      sx={{
+        display: 'flex',
+        textAlign: 'left',
+        padding: '1rem',
+        borderRadius: '10px',
+        marginBottom: '2rem',
+        flexDirection: 'row',
+        alignItems: 'center',
+      }}
+      >
+        <BookIcon sx={{ fontSize: 50, marginRight: 2, color: '#6eb177' }} />
+        <Typography
+        variant="h2"
+        sx={{
+        borderBottom: '4px solid #6eb177',
+          paddingBottom: '4px',
+          width: '100%'
+        }}
+        >
+          BookNook
+          </Typography>
+      </Box>
+      </Container>
+
+      <Box sx={{ flex: 2}}>
+        <BookSearch />
+        </Box>
+
 
     <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
         <Typography variant="h3" gutterBottom align='center'>
@@ -30,7 +63,7 @@ function BookInfo() {
         </Typography>
 
         <Grid container spacing={4} alignItems="center">
-            <Grid item sx={12} md={6}>
+            <Grid item xs={12} md={6}>
                 <Box display="flex" flexDirection="column" gap={2}>
                     <BackButton />
                     <AddToTBRButton />
