@@ -4,8 +4,15 @@
 }
 
 .book-card { /* Has soft shadow */
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
     background-color: #FAF4E8;
     border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
     padding: 16px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s, box-shadow 0.2s;
@@ -23,24 +30,29 @@
     width: 100%;
     height: 200px;
     object-fit: cover;
+    display: block;
     border-radius: 8px;
     margin-bottom: 12px;
   }
   
   .book-info {
     text-align: center;
+    padding: 10px;
+    flex-grow: 1;
   }
   
   .book-title {
-    font-size: 1.1rem;
+    font-size: 16px;
+    margin: 0;
     font-weight: bold;
     color: #3E3E3E; 
     margin-bottom: 4px;
   }
   
   .book-author {
-    font-size: 0.95rem;
+    font-size: 14px;
     color: #A3B18A; /* Gentle contrast from Millennial Pink palette */
+    margin-top: 5px;
   }
 
 
