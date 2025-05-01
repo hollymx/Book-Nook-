@@ -75,7 +75,7 @@ function BookInfo() {
                 component="img"
                 src={book.image}
                 alt={`Cover of ${book.title}`}
-                sx={{ width: '100%', height: 'auto', borderRadius: 2 }}
+                sx={{ width: '100%', height: '300', objectFit: 'contain', borderRadius: 2 }}
                 />
 
             </Grid>
