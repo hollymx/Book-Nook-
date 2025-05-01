@@ -3,13 +3,12 @@ import { useParams } from 'react-router-dom';
 import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline } from '@mui/material';
 import AddToTBRButton from "../../Components/AddToTBRButton";
 import BaseLayout from "../../Context/BaseLayout";
-import Button from "../../Components/Reusable-Button";
 import BooksLibrary from '../../Utils/DisplayBooksForHomepage';
 import BackButton from '../../Components/BackButton';
 import theme from '../../Components/CustomTheme';
 import InspoButton from '../../Components/InspoButton';
 
-function bookInfo() {
+function BookInfo() {
 
     const { id } = useParams();
     const book = BooksLibrary.find((b) => b.id === parseInt(id));
@@ -57,5 +56,5 @@ function bookInfo() {
     );
 }
 
-export default bookInfo;
+export default BookInfo;
  
