@@ -1,38 +1,30 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
-import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline, } from '@mui/material';
-import BookIcon from '@mui/icons-material/Book';
-import AddToTBRButton from "../../Components/AddToTBRButton";
-import BaseLayout from "../../Context/BaseLayout";
-import BooksLibrary from '../../Utils/DisplayBooksForHomepage';
-import BackButton from '../../Components/BackButton';
-import theme from '../../Components/CustomTheme';
-import InspoButton from '../../Components/InspoButton';
-import BookSearch from '../../Components/BookSearch';
+import React, {useState} from 'react'
+import {useLocation} from 'react-router-dom'
+import BookSearch from '../../Components/BookSearch'
+import { Container, Typography, Box } from '@mui/material'
+import BookIcon from '@mui/icons-material/Book'
+import BottomNav from '../../Components/BottomNav'
+import SynopsisBox from '../../Components/SynopsisBox'
+import BackButton from '../../Components/BackButton'
+import ReviewBox from '../../Components/ReviewBox'
 
+export default function BookInfoPage() {
+  const location = useLocation()
+  const {book} = location.state || {}
 
-function BookInfo() {
-
-    const { id } = useParams();
-    const book = BooksLibrary.find((b) => b.id === parseInt(id));
-
-    if (!book) {
-        return <Typography variant="h5" align='center'>Book Not Found</Typography>;
-    }
-
-
-    return (
-        <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <BaseLayout />
-
-        <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
+  if (!book) {
+    return <Typography>No book data available.</Typography>
+  }
+  
+  return (
+    <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
       <Box
       sx={{
         display: 'flex',
         textAlign: 'left',
         padding: '1rem',
         borderRadius: '10px',
+        textAlign: 'left',
         marginBottom: '2rem',
         flexDirection: 'row',
         alignItems: 'center',
@@ -50,53 +42,77 @@ function BookInfo() {
           BookNook
           </Typography>
       </Box>
-      </Container>
-
-      <Box sx={{ flex: 2}}>
+      
+      <Box display="flex"
+      justifyContent="space-between"
+      alignItems="flex-start"
+      flexDirection="row"
+      flexWrap="wrap"
+      sx={{
+        marginBottom: 4,
+        padding: 2,
+        backgroundColor: 'background.paper',
+        borderRadius: 2,
+        boxShadow: 3,
+        }}>
+          <Box sx={{ flex: 2}}>
         <BookSearch />
         </Box>
-
-
-    <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
-        <Typography variant="h3" gutterBottom align='center'>
-            {book.title}
-        </Typography>
-
-        <Grid container spacing={4}>
-            <Grid item xs={12} md={3}>
-                <Box display="flex" flexDirection="column" gap={2}>
-                    <BackButton />
-                    <AddToTBRButton />
-                </Box>
-            </Grid>
-
-            <Grid item xs={12} md={4}>
-                <Box
-                component="img"
-                src={book.image}
-                alt={`Cover of ${book.title}`}
-                sx={{ width: '100%', height: '300', objectFit: 'contain', borderRadius: 2 }}
-                />
-
-            </Grid>
-        
-
-        <Grid item xs={12} md={5}>
-          <Typography variant="h5" gutterBottom>Synopsis</Typography>
-          <Typography variant="body1">
-            {book.synopsis || 'No synopsis available for this book.'}
-          </Typography>
-        </Grid>
-        </Grid>
+      </Box>
     
+      <Box sx={{
+        padding: 4,
+        display: 'flex',
+        justifyContent: 'space-between',
+        gap: 4,
+        flexWrap: 'wrap',
+        }}>
 
-        <Box mt={4} display="flex" justifyContent="center">
-            <InspoButton />
+       <Box
+       sx= {{
+        flex: 1,
+        minWidth: '300px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start'
+        }}
+        >
+        <BackButton /> 
+        
+        <Box sx={{marginTop: 4, width: '100%'}}>
+        <SynopsisBox description={book.volumeInfo.description} />
         </Box>
-        </Container>
-        </ThemeProvider>
-    );
-}
+      </Box>
+      
+        <Box
+        sx={{
+          flex:1,
+          minWidth: '300px',
+          textAlign: 'center'
+          }}
+          >
+          <Typography variant="h3" sx={{marginBottom: 2}}>{book.volumeInfo.title}</Typography>
+          <Typography variant="h5" sx={{marginBottom: 4}}>by {book.volumeInfo.authors?.join(', ')}</Typography>
+          {book.volumeInfo.imageLinks?.thumbnail && (
+          <img src ={book.volumeInfo.imageLinks.thumbnail}
+          alt={book.volumeInfo.title}
+          style= {{width: '100%', maxWidth: '150px', height: 'auto', borderRadius: '8px'}}/>
+          )}
+          </Box>
+        </Box>
+        
+      <Box sx={{
+        backgroundColor: '#ffffff',
+        borderRadius: 2,
+        boxShadow: 3,
+        padding: 1
+        }}>
+        <ReviewBox />
+      </Box>
 
-export default BookInfo;
- 
+      <Box sx={{marginTop: 'auto'}}>
+      <BottomNav />
+      </Box>
+    </Container>
+  );
+}

@@ -20,7 +20,7 @@ function App() {
         <Route path="/search-results" element={<SearchResultsPage />} />
 
         <Route element={<BaseLayout />}>
-        <Route path="/book/:id" element={<BookInfo />} />
+        <Route path="/book-info" element={<BookInfo />} />
         </Route>
       </Routes>
     </Router>
