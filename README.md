@@ -4,7 +4,7 @@ BookNook is a personalised reading and book tracker, designed to help you find n
 You will need to have downloaded MySQL, Node.js and Postman for testing.
 First, clone the repository and run the SQL file. 
 
-Use <npm install> to ensure you have the following packages installed:
+Use npm install to ensure you have the following packages installed:
 express mysql2 dotenv cors jsonwebtoken bcryptjs
 
 Create a .env file. It should like something like this:
@@ -13,7 +13,7 @@ db_user=your user
 db_password=your password
 db_name=booknook_db
 jwt_key=your_jwt_secret_key
-Then, run the server with <node server.js>
+Then, run the server with node server.js
 
 API endpoints
 
@@ -43,7 +43,7 @@ API endpoints
 | GET    | `/tag/:tag`                   | Gets books by tag                |
 
 
-Run the API by refreshing and running <npm start> in your terminal. Use Postman to test the endpoints.
+Run the API by refreshing and running npm start in your terminal. Use Postman to test the endpoints.
 
 
 
