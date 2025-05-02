@@ -7,6 +7,7 @@ import BottomNav from '../../Components/BottomNav'
 import SynopsisBox from '../../Components/SynopsisBox'
 import BackButton from '../../Components/BackButton'
 import ReviewBox from '../../Components/ReviewBox'
+import ViewTBRButton from '../../Components/ViewTBRButton'
 
 export default function BookInfoPage() {
   const location = useLocation()
@@ -79,10 +80,14 @@ export default function BookInfoPage() {
         >
         <BackButton /> 
         
-        <Box sx={{marginTop: 4, width: '100%'}}>
+        <Box sx={{ marginTop: 4, width: '100%' }}>
         <SynopsisBox description={book.volumeInfo.description} />
-        </Box>
-      </Box>
+  
+        <Box sx={{ textAlign: 'left', mt: 2 }}>
+        <ViewTBRButton book={book} />
+     </Box>
+  </Box>
+</Box>
       
         <Box
         sx={{
