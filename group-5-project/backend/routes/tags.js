@@ -1,9 +1,9 @@
+// Importing required dependencies
 const express = require("express");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-const mysql = require("mysql2/promise");
-const authMiddleware = require("../authMiddleware");
-require("dotenv").config();
+const mysql = require("mysql2");
+const app = express();
+const PORT = 5000;
+require("dotenv").config(); // To store environment variables
 
 const router = express.Router();
 
