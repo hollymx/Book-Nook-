@@ -2,7 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const PORT = 5000;
-const mysql = require('mysql2/promise'); // Changed to promise version
+const mysql = require('mysql2/promise'); 
 require('dotenv').config();
 
 const app = express();
@@ -58,4 +58,49 @@ app.post('/register', async (req, res) => {
     }
 });
 
+// login
+app.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+  try {
+      const [users] = await pool.query(
+          'SELECT * FROM users WHERE email = ?', 
+          [email]
+        );
+    
+        if (users.length === 0) {
+          return res.status(400).json({ message: 'Invalid input, try again.' });
+        }
+    
+        const user = users[0];
 
+        const passwordMatch = await bcrypt.compare(password, users[0].password_hash);
+      if (!passwordMatch) {
+          return res.status(401).json({ message: 'Wrong password' });
+  }
+
+    
+    //creating a JWT token to prove user is logged in
+    const token = generateToken(user);
+    res.json({ token, user: { id: user.id, email: user.email, username: user.username } });
+  } catch (err) {
+    console.error('Login error:', err);
+    res.status(500).json({ message: 'Server error during login' });
+  }
+});
+
+// Resetting the password 
+app.post('/reset-password', async (req, res) => {
+  const { email, newPassword } = req.body;
+  try {
+    const hashedPassword = await bcrypt.hash(newPassword, 8);
+    const [result] = await pool.query(
+      'UPDATE users SET password_hash = ? WHERE email = ?',
+      [hashedPassword, email]
+    );
+
+    res.json({ message: 'Password was reset successfully!' });
+  } catch (err) {
+    console.error('Error in resetting password:', err);
+    res.status(501).json({ message: 'Error during password reset' });
+  }
+});
