@@ -3,6 +3,7 @@ const express = require("express");
 const mysql = require("mysql2");
 const app = express();
 const PORT = 5000;
+const authMiddleware = require('./authMiddleware');
 require("dotenv").config(); // To store environment variables
 
 const router = express.Router();

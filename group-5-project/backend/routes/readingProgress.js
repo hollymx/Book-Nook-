@@ -1,123 +1,105 @@
-// Importing required dependencies
-const express = require("express");
-const mysql = require("mysql2");
-const app = express();
-const PORT = 5000;
-require("dotenv").config(); // To store environment variables
-
-
-
+const express = require('express');
 const router = express.Router();
-// Create MySQL connection pool
-const pool = mysql.createPool({
-  host: process.env.db_host,
-  user: process.env.db_user,
-  password: process.env.db_password,
-  database: process.env.db_name,
-});
+const pool = require('../db'); // make sure this points to your mysql2/promise pool
+const authMiddleware = require('../middleware/auth');
 
-// Update reading progress
-router.post('/reading-progress', authMiddleware, async (req, res) => {
-  const userID = req.user.id;
-  const { book_id, current_page } = req.body;
-
-  try {
-    await pool.query(
-      `UPDATE user_books SET current_page = ? WHERE user_id = ? AND book_id = ?`,
-      [current_page, userID, book_id]
-    );
-    res.status(200).json({ message: 'Reading progress updated.' });
-  } catch (err) {
-    console.error('Error updating reading progress:', err);
-    res.status(500).json({ message: 'Failed to update reading progress.' });
-  }
-});
-
-// Get reading progress for a specific book
-router.get('/reading-progress/:bookId', authMiddleware, async (req, res) => {
-  const userID = req.user.id;
-  const bookID = req.params.bookId;
+// Update reading status (shelf)
+router.put('/books/:bookId/status', authMiddleware, async (req, res) => {
+  const { bookId } = req.params;
+  const { shelf } = req.body;
+  const userId = req.user.id;
 
   try {
     const [result] = await pool.query(
-      `SELECT current_page FROM user_books WHERE user_id = ? AND book_id = ?`,
-      [userID, bookID]
+      'UPDATE user_books SET shelf = ? WHERE user_id = ? AND book_id = ?',
+      [shelf, userId, bookId]
     );
-    res.json(result[0] || { current_page: 0 });
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: 'Book not found for user.' });
+    }
+
+    res.json({ message: 'Reading status updated.' });
   } catch (err) {
-    console.error('Error fetching reading progress:', err);
-    res.status(500).json({ message: 'Failed to fetch reading progress.' });
+    console.error('Error updating status:', err);
+    res.status(500).json({ message: 'Server error.' });
   }
 });
 
-// Set yearly goal
-router.post('/goals', authMiddleware, async (req, res) => {
-  const userID = req.user.id;
-  const { year, goal } = req.body;
+// Update progress (page number)
+router.put('/books/:bookId/progress', authMiddleware, async (req, res) => {
+  const { bookId } = req.params;
+  const { current_page } = req.body;
+  const userId = req.user.id;
 
   try {
     await pool.query(
-      `INSERT INTO reading_goals (user_id, year, goal) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE goal = ?`,
-      [userID, year, goal, goal]
+      'UPDATE user_books SET current_page = ? WHERE user_id = ? AND book_id = ?',
+      [current_page, userId, bookId]
     );
-    res.status(200).json({ message: 'Goal set successfully.' });
+
+    res.json({ message: 'Progress updated.' });
   } catch (err) {
-    console.error('Error setting goal:', err);
-    res.status(500).json({ message: 'Failed to set goal.' });
+    console.error('Error updating progress:', err);
+    res.status(500).json({ message: 'Server error.' });
   }
 });
 
-// Update yearly goal
-router.put('/goals', authMiddleware, async (req, res) => {
-  const userID = req.user.id;
-  const { year, goal } = req.body;
+// Log reading session
+router.post('/books/:bookId/log', authMiddleware, async (req, res) => {
+  const { bookId } = req.params;
+  const { pages_read, percent_complete, notes } = req.body;
+  const userId = req.user.id;
 
   try {
     await pool.query(
-      `UPDATE reading_goals SET goal = ? WHERE user_id = ? AND year = ?`,
-      [goal, userID, year]
+      'INSERT INTO reading_logs (user_id, book_id, date, pages_read, percent_complete, notes) VALUES (?, ?, CURDATE(), ?, ?, ?)',
+      [userId, bookId, pages_read, percent_complete, notes]
     );
-    res.status(200).json({ message: 'Goal updated successfully.' });
+
+    res.json({ message: 'Reading session logged.' });
   } catch (err) {
-    console.error('Error updating goal:', err);
-    res.status(500).json({ message: 'Failed to update goal.' });
+    console.error('Error logging session:', err);
+    res.status(500).json({ message: 'Server error.' });
   }
 });
 
-// Get user's goal
-router.get('/goals', authMiddleware, async (req, res) => {
-  const userID = req.user.id;
-  const currentYear = new Date().getFullYear();
+// Get reading logs for a book
+router.get('/books/:bookId/logs', authMiddleware, async (req, res) => {
+  const { bookId } = req.params;
+  const userId = req.user.id;
 
   try {
-    const [rows] = await pool.query(
-      `SELECT goal FROM reading_goals WHERE user_id = ? AND year = ?`,
-      [userID, currentYear]
+    const [logs] = await pool.query(
+      'SELECT * FROM reading_logs WHERE user_id = ? AND book_id = ? ORDER BY date DESC',
+      [userId, bookId]
     );
-    res.json(rows[0] || { goal: 0 });
+
+    res.json(logs);
   } catch (err) {
-    console.error('Error fetching goal:', err);
-    res.status(500).json({ message: 'Failed to fetch goal.' });
+    console.error('Error fetching logs:', err);
+    res.status(500).json({ message: 'Server error.' });
   }
 });
 
-// Get books user has completed this year
-router.get('/completed-books', authMiddleware, async (req, res) => {
-  const userID = req.user.id;
-  const currentYear = new Date().getFullYear();
+// Get general reading statistics
+router.get('/stats', authMiddleware, async (req, res) => {
+  const userId = req.user.id;
 
   try {
-    const [books] = await pool.query(
-      `SELECT b.id, b.title, b.author, b.cover_image_url
-       FROM user_books ub
-       JOIN books b ON ub.book_id = b.id
-       WHERE ub.user_id = ? AND ub.shelf = 'Read' AND YEAR(ub.completed_at) = ?`,
-      [userID, currentYear]
-    );
-    res.json(books);
+    const [stats] = await pool.query(`
+      SELECT 
+        COUNT(DISTINCT book_id) AS total_books,
+        SUM(pages_read) AS total_pages,
+        COUNT(*) AS total_sessions
+      FROM reading_logs
+      WHERE user_id = ?
+    `, [userId]);
+
+    res.json(stats[0]);
   } catch (err) {
-    console.error('Error fetching completed books:', err);
-    res.status(500).json({ message: 'Failed to fetch completed books.' });
+    console.error('Error fetching stats:', err);
+    res.status(500).json({ message: 'Server error.' });
   }
 });
 
