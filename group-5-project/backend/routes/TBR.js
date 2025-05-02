@@ -1,13 +1,9 @@
 const express = require('express');
 const mysql = require('mysql2/promise');
 const authMiddleware = require('./authMiddleware');
+const router = express.Router();
 require('dotenv').config();
 
-
-const app = express();
-
-//tells app to use json
-app.use(express.json());
 
 // create a mysql connection pool
 const pool = mysql.createPool({
@@ -17,8 +13,7 @@ const pool = mysql.createPool({
     database: process.env.db_name,
 });
 
-// Add books to TBR
-app.post('/tbr', authMiddleware, async (req, res) => {
+router.post('/tbr', authMiddleware, async (req, res) => {
     const {userID} = req.user.id;
     const {book_id} = req.body;
   
@@ -34,9 +29,7 @@ app.post('/tbr', authMiddleware, async (req, res) => {
     }
   });
 
-
-  // Delete boks from TBR
-  app.delete('/tbr/:bookId', authMiddleware, async (req, res) => {
+  router.delete('/tbr/:bookId', authMiddleware, async (req, res) => {
     const {userID} = req.user.id;
     const {bookID} = req.params.bookId;
   
@@ -53,7 +46,7 @@ app.post('/tbr', authMiddleware, async (req, res) => {
   });
   
   // Fetching a user's TBR list
-  app.get('/tbr', authMiddleware, async (req, res) => {
+  router.get('/tbr', authMiddleware, async (req, res) => {
     const userID = req.user.id;
   
     try {
@@ -71,4 +64,4 @@ app.post('/tbr', authMiddleware, async (req, res) => {
     }
   });
   
-  
+  module.exports = router;
