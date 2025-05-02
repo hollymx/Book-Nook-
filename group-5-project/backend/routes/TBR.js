@@ -1,9 +1,8 @@
 const express = require('express');
-const bcrypt = require('bcryptjs');
 const mysql = require('mysql2/promise');
 const authMiddleware = require('./authMiddleware');
 require('dotenv').config();
-const PORT = 5000;
+
 
 const app = express();
 

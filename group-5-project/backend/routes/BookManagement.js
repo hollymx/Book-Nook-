@@ -1,18 +1,13 @@
 const express = require('express');
 const mysql = require('mysql2');
 const authMiddleware = require('./authMiddleware');
+const router = express.Router();
 require('dotenv').config();
-const PORT = 5000;
 
-const app = express();
 // initialising the cache to last 30 mins
 const NodeCache = require("node-cache");
 const bookNookCache = new NodeCache({ stdTTL: 1800 });
 
-
-
-//tells app to use json
-app.use(express.json());
 
 // create a mysql connection pool
 const pool = mysql.createPool({
@@ -23,8 +18,8 @@ const pool = mysql.createPool({
     
 });
 
-// Search fir books by title or author or genre
-app.get('/books', async (req, res) => {
+// Search for books by title or author or genre
+router.get('/books', async (req, res) => {
     const { search } = req.query;
   
     try {
@@ -41,7 +36,7 @@ app.get('/books', async (req, res) => {
   });
 
 //getting a book from the cache, otherwise getting it from the DB
-  app.get('/books/:id', async (req, res) => {
+  router.get('/books/:id', async (req, res) => {
     const bookId = req.params.id;
   
     // first try to get data from the cache
@@ -63,3 +58,4 @@ app.get('/books', async (req, res) => {
       res.status(500).json({ message: 'Error fetching this book' });
     }
   });
+  module.exports = router;

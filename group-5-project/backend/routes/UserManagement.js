@@ -2,13 +2,9 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const mysql = require('mysql2/promise');
 const authMiddleware = require('./authMiddleware');
+const router = express.Router();
 require('dotenv').config();
-const PORT = 5000;
 
-const app = express();
-
-//tells app to use json
-app.use(express.json());
 
 // create a mysql connection pool
 const pool = mysql.createPool({
@@ -20,7 +16,7 @@ const pool = mysql.createPool({
 
 
 // Getting the user profile and returning error messages if user ID is incorrect
-app.get('/profile', authMiddleware, async (req, res) => {
+router.get('/profile', authMiddleware, async (req, res) => {
     const userID = req.user.id;
     try {
         const [users] = await pool.query('SELECT id, username, email, bio, favourite_genre FROM users WHERE id = ?', [userID]);
@@ -37,7 +33,7 @@ app.get('/profile', authMiddleware, async (req, res) => {
 
 
 // Updating the user's profile. Error message if unable to update profile
-app.put('/profile', authMiddleware, async (req, res) => {
+router.put('/profile', authMiddleware, async (req, res) => {
     const userID = req.user.id;
     const { username, email, bio, favourite_genre } = req.body;
 
@@ -53,7 +49,7 @@ app.put('/profile', authMiddleware, async (req, res) => {
 
 
 // Updating the password and returning errors if current password incorrect or if unable to update
-app.put('/password', authMiddleware, async (req, res) => {
+router.put('/password', authMiddleware, async (req, res) => {
     const userID = req.user.id;
     try {
         const { currentPassword, newPassword } = req.body;
@@ -87,9 +83,14 @@ app.put('/password', authMiddleware, async (req, res) => {
     }
 });
 
+// Logging out of the account
+router.post('/logout', authMiddleware, (req, res) => {
+    res.json({ message: 'You have successfully logged out' });
+});
+
 
 // Fully deleting a user's account 
-app.delete('/account', authMiddleware, async (req, res) => {
+router.delete('/account', authMiddleware, async (req, res) => {
     const userID = req.user.id;
     const { password } = req.body;
 
@@ -120,3 +121,5 @@ app.delete('/account', authMiddleware, async (req, res) => {
         res.status(500).json({ message: 'Internal server error. Cannot currently delete account.' });
     }
 });
+
+module.exports = router;
