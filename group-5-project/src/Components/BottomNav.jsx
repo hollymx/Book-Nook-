@@ -1,6 +1,7 @@
 import * as React from 'react';
 import BottomNavigation from '@mui/material/BottomNavigation';
 import BottomNavigationAction from '@mui/material/BottomNavigationAction';
+import Paper from '@mui/material/Paper';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import HomeIcon from '@mui/icons-material/Home';
@@ -42,17 +43,19 @@ export default function LabelBottomNavigation() {
   
 
   return (
-    <BottomNavigation 
+
+    <Paper
     sx={{ 
-        pb: 7,
-        width: '100%',
         position: 'fixed',
         bottom: 0,
         left: 0,
         right: 0,
-        zIndex: 1000
+        zIndex: 1000,
          }} 
-         value={value} onChange={handleChange}>
+         elevation={3}
+          >
+         
+         <BottomNavigation value={value} onChange={handleChange}>
 
       <BottomNavigationAction
         label="Account"
@@ -81,6 +84,7 @@ export default function LabelBottomNavigation() {
       />
 
     </BottomNavigation>
+    </Paper>
   );
 }
   // Allocated positioning using the custom sx feature. Ensured fixed position & will stack on top of the other elements of the page. 
