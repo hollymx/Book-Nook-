@@ -17,6 +17,7 @@ const pool = mysql.createPool({
     database: process.env.db_name,
 });
 
+// Add books to TBR
 app.post('/tbr', authMiddleware, async (req, res) => {
     const {userID} = req.user.id;
     const {book_id} = req.body;
@@ -33,6 +34,8 @@ app.post('/tbr', authMiddleware, async (req, res) => {
     }
   });
 
+
+  // Delete boks from TBR
   app.delete('/tbr/:bookId', authMiddleware, async (req, res) => {
     const {userID} = req.user.id;
     const {bookID} = req.params.bookId;
