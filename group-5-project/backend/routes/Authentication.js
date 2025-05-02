@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const PORT = 5000;
+const authMiddleware = require('./authMiddleware');
 const mysql = require('mysql2/promise'); 
 const router = express.Router();
 require('dotenv').config();
@@ -101,5 +102,11 @@ router.post('/reset-password', async (req, res) => {
     res.status(501).json({ message: 'Error during password reset' });
   }
 });
+
+// Logging out a user 
+router.post('/logout', authMiddleware, (req, res) => {
+  res.json({ message: 'You have been successfully logged out' });
+});
+
 
 module.exports = router;
