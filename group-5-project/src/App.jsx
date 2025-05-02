@@ -7,6 +7,7 @@ import LogIn from './Pages/Login/log-in';
 import SignUp from './Pages/Login/Sign-Up';
 import BookInfo from "./Pages/BookInfo/book-info";
 import TBRPage from "./Pages/TBR/tbr";
+import UserProfile from "./Pages/UserProfile/user-profile";
 
 
 function App() {
