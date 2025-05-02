@@ -9,6 +9,7 @@ import BackButton from '../../Components/BackButton'
 import ReviewBox from '../../Components/ReviewBox'
 import ViewTBRButton from '../../Components/ViewTBRButton'
 
+
 export default function BookInfoPage() {
   const location = useLocation()
   const {book} = location.state || {}
@@ -82,10 +83,9 @@ export default function BookInfoPage() {
         
         <Box sx={{ marginTop: 4, width: '100%' }}>
         <SynopsisBox description={book.volumeInfo.description} />
-  
-        <Box sx={{ textAlign: 'left', mt: 2 }}>
-        <ViewTBRButton book={book} />
-     </Box>
+        <Box sx={{ marginTop:4}}>
+          <ViewTBRButton book={book} />
+          </Box>
   </Box>
 </Box>
       

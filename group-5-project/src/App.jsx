@@ -6,6 +6,7 @@ import BaseLayout from './Context/BaseLayout';
 import LogIn from './Pages/Login/log-in';
 import SignUp from './Pages/Login/Sign-Up';
 import BookInfo from "./Pages/BookInfo/book-info";
+import TBRPage from "./Pages/TBR/tbr";
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
 
         <Route element={<BaseLayout />}>
         <Route path="/book-info" element={<BookInfo />} />
+        <Route path="/tbr" element={<TBRPage />} />
         </Route>
       </Routes>
     </Router>
