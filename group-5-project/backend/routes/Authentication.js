@@ -3,12 +3,9 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const PORT = 5000;
 const mysql = require('mysql2/promise'); 
+const router = express.Router();
 require('dotenv').config();
 
-const app = express();
-
-//tells app to use json
-app.use(express.json());
 
 // create a mysql connection pool
 const pool = mysql.createPool({
@@ -29,12 +26,12 @@ function generateToken(user) {
     );
 }
 
-app.listen(PORT, () => {
+router.listen(PORT, () => {
     console.log(`BookNook server is running on port ${PORT}`);
 });
 
 // signing up as a new user
-app.post('/register', async (req, res) => {
+router.post('/register', async (req, res) => {
     const { username, email, password } = req.body;
     //checking to see if a user already exists
     try {
@@ -59,7 +56,7 @@ app.post('/register', async (req, res) => {
 });
 
 // login
-app.post('/login', async (req, res) => {
+router.post('/login', async (req, res) => {
   const { email, password } = req.body;
   try {
       const [users] = await pool.query(
@@ -89,7 +86,7 @@ app.post('/login', async (req, res) => {
 });
 
 // Resetting the password 
-app.post('/reset-password', async (req, res) => {
+router.post('/reset-password', async (req, res) => {
   const { email, newPassword } = req.body;
   try {
     const hashedPassword = await bcrypt.hash(newPassword, 8);
@@ -104,3 +101,5 @@ app.post('/reset-password', async (req, res) => {
     res.status(501).json({ message: 'Error during password reset' });
   }
 });
+
+module.exports = router;

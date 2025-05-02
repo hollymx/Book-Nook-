@@ -4,10 +4,13 @@ const mysql = require('mysql2');
 const cors = require('cors');
 const app = express();
 const PORT = 5000;
+const authMiddleware = require('./middleware/auth');
+const bookRoutes = require('./routes/bookRoutes');
 
 
 app.use(cors());
 app.use(express.json()); 
+app.use('/books', authMiddleware, bookRoutes);
 
 //assign the port
 app.listen(PORT, () => {
