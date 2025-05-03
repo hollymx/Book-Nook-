@@ -14,9 +14,6 @@ function HomePage() {
         <ThemeProvider theme={theme}>
             <CssBaseline />
 
-            <Button label="Sign Up" to={"/SignUp"} />
-            <Button label="Log In" to={"/LogIn"} />
-
         <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
       <Box
       sx={{
