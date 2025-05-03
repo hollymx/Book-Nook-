@@ -1,4 +1,3 @@
-jest.mock("../middleware/auth", () => (req, res, next) => next());
 const request = require("supertest");
 const app = require("../server");
 const pool = require("../connection");
@@ -43,17 +42,18 @@ describe("Authentication", () => {
       });
   });
 });
+test("GET /books - 200", () => request(app).get("/books").expect(200));
 
-describe("Book Management", () => {});
+test("GET  /reading-progress    → 200", () =>
+  request(app).get("/reading-progress").expect(200));
 
-describe("Reading Progress", () => {});
+test("GET  /reviews             → 200", () =>
+  request(app).get("/reviews").expect(200));
 
-describe("Revies & Ratings", () => {});
+test("GET /social-200", () => request(app).get("/social").expect(200));
 
-describe("Socials", () => {});
+test("GET /tags-200", () => request(app).get("/tags").expect(200));
 
-describe("tags", () => {});
+test("GET /tbr-200", () => request(app).get("/tbr").expect(200));
 
-describe("TBR", () => {});
-
-describe("UserManagement", () => {});
+test("GET /user-200", () => request(app).get("/user").expect(200));
