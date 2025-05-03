@@ -75,6 +75,8 @@ function LogIn() {
 
         <Button label="Log In" onClick={handleLogin} />
 
+        <Button label="Sign Up" to={"/SignUp"} />
+
         </Box>
 
         </Container>
