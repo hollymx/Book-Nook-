@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Bookmark, BookmarkCheck } from 'lucide-react';
 import './AddToTBRButton.css'; // Import the CSS file
 
-const AddToTBRButton = ({ bookId, initialAdded = false, onAddToTBR }) => {
+const AddToTBRButton = ({ bookId, book, initialAdded = false, onAddToTBR }) => {
   const [isAdded, setIsAdded] = useState(initialAdded);
   const [isHovering, setIsHovering] = useState(false);
 
@@ -11,7 +11,7 @@ const AddToTBRButton = ({ bookId, initialAdded = false, onAddToTBR }) => {
     setIsAdded(newState);
     
     if (onAddToTBR) {
-      onAddToTBR(bookId, newState);
+      onAddToTBR(bookId, book, newState);
     }
   };
 

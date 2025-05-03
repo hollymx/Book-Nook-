@@ -1,7 +1,9 @@
 import chilli from '../Assets/chilli pepper.png';
 import './SpiceRating.css';
 
-function SpiceRating({ level = 0, max = 5}) {
+
+function SpiceRating({ level = 0, max = 5, onRate = () => {} }) {
+
     return (
         <div className="Spice-Rating">
             {Array.from({ length:max}).map((_, index) => (
@@ -10,6 +12,10 @@ function SpiceRating({ level = 0, max = 5}) {
                 src={chilli}
                 alt="chilli pepper"
                 className={`chilli-pepper ${index < level ? 'active' : ''}`}
+
+                onClick={() => onRate(index + 1)}
+                style={{ cursor: 'pointer', width: '30px', marginRight: '4px'}}
+
                 />
             ))}
         </div>

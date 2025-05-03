@@ -1,56 +1,48 @@
-// A reusable component which will display user reviews from the API
 
-import React, {useState, useEffect} from 'react'
-import {useLocation} from 'react-router-dom'
-import {Container, Typography, Box, Button} from '@mui/material'
+import React, {useState} from 'react'
+import StarRating from './StarRating'
+import './ReviewBox.css'
 
-export default function BookInfoPage() {
-  const location = useLocation()
-  const {book} = location.state || {}
-  const [reviews, setReviews] = useState([])
+const ReviewBox = () => {
 
-  useEffect(() => {
-    if (book) {
-      //Fetch reviews from backend
-      fetch(`api/reviews/${book.id}`)
-      .then((response) => response.json())
-      .then((data) => {
-        setReviews(data)
-      })
-      .catch((error) => {
-        console.error('Error fetching reviews:', error)
-      })
+    const [review, setReview] = useState('')
+    const [rating, setRating] = useState(0)
+
+//validate review is not empty
+const handleSubmit = () => {
+    if(!ReviewBox.trim() || rating === 0) {
+        alert('Please leave a review and rating!')
+        return
     }
-  }, [book])
 
-  if (!book) {
-    return <Typography>No book data available.</Typography>
-  }
+console.log('Review submitted: ', {review, rating})
 
-  return (
-    <Box sx={{marginTop: 4}}>
-      <Typography variant="h5">User Reviews</Typography>
-      {reviews.length > 0 ? (
-        reviews.map((review, index)=> (
-          <Box key={index}
-          sx={{
-            padding: 2,
-            border: '2px solid #ddd',
-            borderRadius: 2,
-            marginBottom: 2
-          }}
-          >
-            <Typography variant="body1">{review.text}</Typography>
-            <Typography variant="body2" color="textSecondary">- {review.userName}</Typography>
-            </Box>
-        ))
-        ) : (
-            <Typography>No reviews yet.</Typography>
-        )}
-        </Box>
-  )
+//Clear review and rating after submission
+setReview('')
+setRating(0)
+alert('Thank you for submitting your review!')
 }
-        
-      
-    
-  
+
+return (
+    <div className='review-box'>
+        <h2 className='review-title'>Leave a Review</h2>
+
+        <StarRating rating={rating} setRating={setRating} /> 
+
+        <textarea
+        className='review-input'
+        placeholder='Write review here: '
+        value={review}
+        onChange={(event) => setReview(event.target.value)}
+        />
+
+
+        <button className='submit-button' onClick={handleSubmit}>
+            Submit Review
+        </button>
+    </div>
+)
+}
+
+export default ReviewBox
+

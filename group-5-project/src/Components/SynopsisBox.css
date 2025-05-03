@@ -38,6 +38,7 @@
   transition: transform 0.3s;
 }
 
+
 .add-to-tbr-container {
   display: flex;
   justify-content: center;
@@ -50,4 +51,7 @@
   background: none;
   padding: 0;
   cursor: pointer
+
 }
+
+

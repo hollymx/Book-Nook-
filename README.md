@@ -1,5 +1,53 @@
 # 📚 Group 5 Full-Stack Project – Reading & Book Tracker
 
+BookNook is a personalised reading and book tracker, designed to help you find new books, monitor your reading progress, and meet your reading goals. This API will help you sign up, login, add to your TBR, add reviews, and update your reading progress.
+You will need to have downloaded MySQL, Node.js and Postman for testing.
+First, clone the repository and run the SQL file. 
+
+Use npm install to ensure you have the following packages installed:
+express mysql2 dotenv cors jsonwebtoken bcryptjs
+
+Create a .env file. It should like something like this:
+db_host=localhost
+db_user=your user
+db_password=your password
+db_name=booknook_db
+jwt_key=your_jwt_secret_key
+Then, run the server with node server.js
+
+API endpoints
+
+| Method | Endpoint                      | Description                      |
+|--------|-------------------------------|----------------------------------|
+| POST   | `/register`                   | Registers a new user             |
+| POST   | `/login`                      | Logs in an existing user         |
+| POST   | `/reset-password`             | Resets the password              |
+| POST   | `/logout`                     | Logs the user out                |
+| GET    | `/books`                      | Gets all the books               |
+| GET    | `/books/:id`                  | Gets book by ID                  |
+| PUT    | `/books/:bookId/status`       | Updates book reading status      |
+| PUT    | `/books/:bookId/progress`     | Update book progress             |
+| POST   | `/books/:bookId/log`          | Logs a new reading session       |
+| GET    | `/books/:bookId/logs`         | Gets reading logs for a book     |
+| GET    | `/stats`                      | Gets reading statistics          |
+| POST   | `/reviews`                    | Creates a review                 |
+| PUT    | `/reviews/:reviewId`          | Updates a review                 |
+| GET    | `/reviews/book/:bookId`       | Get reviews for a specific book  |
+| POST   | `/tbr`                        | Adds a book to the TBR list      |
+| DELETE | `/tbr/:bookId`                | Removes book from TBR list       |
+| GET    | `/tbr`                        | Gets a user’s TBR list           |
+| POST   | `/follow`                     | Follows a user                   |
+| DELETE | `/unfollow/:id`               | Unfollows a user                 |
+| GET    | `/social`                     | Gets followed users’ activity    |
+| POST   | `/tag`                        | Creates a new tag                |
+| GET    | `/tag/:tag`                   | Gets books by tag                |
+
+
+Run the API by refreshing and running npm start in your terminal. Use Postman to test the endpoints.
+
+
+
+
 ## 💡 Concept
 
 A reading and book tracker web application that provides **insightful recommendations** based on your personal reading data. Users can:

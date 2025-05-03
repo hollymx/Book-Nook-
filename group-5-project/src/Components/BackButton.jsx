@@ -2,7 +2,9 @@ import {useNavigate} from 'react-router-dom'; // A react router hook that allows
 
 import './BackButton.css';
 
-import backIcon from '../Assets/back-button-svg.png';
+
+import backIcon from '../Assets/back-button.png';
+
 
 function BackButton() {
     const navigate = useNavigate(); // Navigate is a function provided by react
