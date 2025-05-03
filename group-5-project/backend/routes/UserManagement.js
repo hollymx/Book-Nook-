@@ -1,25 +1,14 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const mysql = require('mysql2/promise');
-const authMiddleware = require('./authMiddleware');
+const authMiddleware = require('../middleware/auth');
 const router = express.Router();
-require('dotenv').config();
-
-
-// create a mysql connection pool
-const pool = mysql.createPool({
-    host: process.env.db_host,
-    user: process.env.db_user,
-    password: process.env.db_password,
-    database: process.env.db_name,
-});
-
+const pool = require("../connection");
 
 // Getting the user profile and returning error messages if user ID is incorrect
 router.get('/profile', authMiddleware, async (req, res) => {
     const userID = req.user.id;
     try {
-        const [users] = await pool.query('SELECT id, username, email, bio, favourite_genre FROM users WHERE id = ?', [userID]);
+        const [users] = await pool.query('SELECT user_id, username, email, fav_genre_id FROM users WHERE user_id = ?', [userID]);
         if (users.length === 0) {
             return res.status(404).json({ message: 'User not found' });
         }
@@ -35,11 +24,11 @@ router.get('/profile', authMiddleware, async (req, res) => {
 // Updating the user's profile. Error message if unable to update profile
 router.put('/profile', authMiddleware, async (req, res) => {
     const userID = req.user.id;
-    const { username, email, bio, favourite_genre } = req.body;
+    const { username, email, fav_genre_id } = req.body;
 
     try {
-        await pool.query('UPDATE users SET username = ?, email = ?, bio = ?, favourite_genre = ? WHERE id = ?',
-            [username, email, bio, favourite_genre, userID]);
+        await pool.query('UPDATE users SET username = ?, email = ?, fav_genre_id = ? WHERE user_id = ?',
+            [username, email,fav_genre_id, userID]);
         res.json({ message: 'Your profile has been updated successfully' });
     } catch (err) {
         console.error('Error updating profile:', err);
@@ -56,7 +45,7 @@ router.put('/password', authMiddleware, async (req, res) => {
 
         // First need to verify the current password
         const [users] = await pool.query(
-            'SELECT password_hash FROM users WHERE id = ?',
+            'SELECT password_hash FROM users WHERE user_id = ?',
             [userID]
         );
 
@@ -72,7 +61,7 @@ router.put('/password', authMiddleware, async (req, res) => {
         // Hash and then update the new password
         const hashedPassword = await bcrypt.hash(newPassword, 8);
         await pool.query(
-            'UPDATE users SET password_hash = ? WHERE id = ?',
+            'UPDATE users SET password_hash = ? WHERE user_id = ?',
             [hashedPassword, userID]
         );
 
@@ -100,7 +89,7 @@ router.delete('/account', authMiddleware, async (req, res) => {
 
     try {
         // Get the user's hashed password from the database and compare to the provided password
-        const [users] = await pool.query('SELECT password_hash FROM users WHERE id = ?', [userID]);
+        const [users] = await pool.query('SELECT password_hash FROM users WHERE user_id = ?', [userID]);
 
         if (users.length === 0) {
             return res.status(404).json({ message: 'User is not found' });
@@ -113,7 +102,7 @@ router.delete('/account', authMiddleware, async (req, res) => {
         }
 
         // Deleting the profile/account
-        await pool.query('DELETE FROM users WHERE id = ?', [userID]);
+        await pool.query('DELETE FROM users WHERE user_id = ?', [userID]);
 
         res.json({ message: 'Your account has now been deleted' });
     } catch (err) {

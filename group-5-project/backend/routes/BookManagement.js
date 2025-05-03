@@ -1,25 +1,16 @@
 const express = require('express');
-const mysql = require('mysql2');
-const authMiddleware = require('./authMiddleware');
+const authMiddleware = require('../middleware/auth');
 const router = express.Router();
-require('dotenv').config();
 
 // initialising the cache to last 30 mins
 const NodeCache = require("node-cache");
 const bookNookCache = new NodeCache({ stdTTL: 1800 });
 
 
-// create a mysql connection pool
-const pool = mysql.createPool({
-    host: process.env.db_host,
-    user: process.env.db_user,
-    password: process.env.db_password,
-    database: process.env.db_name,
-    
-});
+const pool = require("../connection");
 
 // Search for books by title or author or genre
-router.get('/books', async (req, res) => {
+router.get('/', async (req, res) => {
     const { search } = req.query;
   
     try {
@@ -36,7 +27,7 @@ router.get('/books', async (req, res) => {
   });
 
 //getting a book from the cache, otherwise getting it from the DB
-  router.get('/books/:id', async (req, res) => {
+  router.get('/:id', async (req, res) => {
     const bookId = req.params.id;
   
     // first try to get data from the cache
