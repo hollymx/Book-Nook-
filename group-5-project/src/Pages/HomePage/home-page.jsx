@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline } from '@mui/material';
+import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline, IconButton } from '@mui/material';
 import BookIcon from '@mui/icons-material/Book';
 import BookCard from '../../Components/BookCard';
 import BookSearch from '../../Components/BookSearch';
@@ -8,6 +8,8 @@ import Button from '../../Components/Reusable-Button';
 import LabelBottomNavigation from '../../Components/BottomNav';
 import theme from '../../Components/CustomTheme';
 import BooksLibrary from '../../Utils/DisplayBooksForHomepage';
+import LoginIcon from '@mui/icons-material/Login';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 
 function HomePage() {
     return (
@@ -43,7 +45,26 @@ function HomePage() {
 
       <Box sx={{ pb: 8 }}>
 
-<BookSearch />
+        <Box sx={{
+            position: 'absolute',
+            top: '16px',
+            right: '16px',
+            display: 'flex',
+            gap: 2,
+        }}
+        >
+            <IconButton sx={{color: '#6eb177'}} component={Link} to="/logIn" title="Login">
+             <LoginIcon />
+            </IconButton>
+            <IconButton sx={{color: '#6eb177'}} component={Link} to="/signUp" title="Signup">
+                <PersonAddIcon />
+            </IconButton>
+</Box>
+<Box sx={{width: '100%', display: 'flex', justifyContent: 'center'}}>
+    <Box sx={{width:'850px'}}>
+        <BookSearch />
+    </Box>
+</Box>
 
         <Container>
             <Typography variant='h4' align='center' gutterBottom>

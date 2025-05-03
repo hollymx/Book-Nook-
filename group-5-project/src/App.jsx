@@ -6,7 +6,11 @@ import BaseLayout from './Context/BaseLayout';
 import LogIn from './Pages/Login/log-in';
 import SignUp from './Pages/Login/Sign-Up';
 import BookInfo from "./Pages/BookInfo/book-info";
+
+import TBRPage from "./Pages/TBR/tbr";
+
 import UserProfile from "./Pages/UserProfile/profile";
+
 
 
 function App() {
@@ -22,7 +26,8 @@ function App() {
         <Route path="/profile" element={<UserProfile />} />
 
         <Route element={<BaseLayout />}>
-        <Route path="/book/:id" element={<BookInfo />} />
+        <Route path="/book-info" element={<BookInfo />} />
+        <Route path="/tbr" element={<TBRPage />} />
         </Route>
       </Routes>
     </Router>
