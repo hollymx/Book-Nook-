@@ -42,7 +42,7 @@ describe("Authentication", () => {
       });
   });
 });
-test("GET /books - 200", () => request(app).get("/books").expect(200));
+test("GET /books -200", () => request(app).get("/books").expect(200));
 
 test("GET  /reading-progress    → 200", () =>
   request(app).get("/reading-progress").expect(200));
