@@ -24,10 +24,12 @@ export default function LabelBottomNavigation() {
   // Anchor for drop down menu
 
   const handleChange = (event, newValue) => {
+
     if (newValue === 'settings') {
       setAnchorEl(event.currentTarget);
     } else {
     setValue(newValue); // Opens the menu instead of navigating. 
+
   
 
   // Navigate based on selection. Used switch statements for cleaner, concise code. Put in 'break' to prevent system from running all of the code
@@ -48,6 +50,7 @@ export default function LabelBottomNavigation() {
         default:
         break;
   }
+
 }
 };
    const handleClose = () => {
@@ -59,6 +62,7 @@ export default function LabelBottomNavigation() {
     navigate('/LogIn');
     handleClose();
   };
+
 
 
 
@@ -105,6 +109,7 @@ export default function LabelBottomNavigation() {
 
     </BottomNavigation>
 
+
     <Menu
     anchorEl={anchorEl}
     open={menuOpen}
@@ -115,6 +120,7 @@ export default function LabelBottomNavigation() {
       <MenuItem onClick={handleLogout}>Log Out</MenuItem>
     </Menu>
     </Paper>
+
   );
 }
   // Allocated positioning using the custom sx feature. Ensured fixed position & will stack on top of the other elements of the page. 
