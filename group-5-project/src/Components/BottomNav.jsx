@@ -9,13 +9,25 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import SettingsIcon from '@mui/icons-material/Settings';
 
 import {useNavigate} from 'react-router-dom';
+import { useState } from 'react';
+
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 
 export default function LabelBottomNavigation() {
   const [value, setValue] = React.useState('account');
   const navigate = useNavigate();
 
+  const [anchorEl, setAnchorEl] = useState(null);
+  const menuOpen = Boolean(anchorEl);
+
+  // Anchor for drop down menu
+
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    if (newValue === 'settings') {
+      setAnchorEl(event.currentTarget);
+    } else {
+    setValue(newValue); // Opens the menu instead of navigating. 
   
 
   // Navigate based on selection. Used switch statements for cleaner, concise code. Put in 'break' to prevent system from running all of the code
@@ -25,7 +37,7 @@ export default function LabelBottomNavigation() {
         navigate('/profile');
         break;
     case 'favorites':
-        navigate('./favorites');
+        navigate('./TbrPage');
         break;
     case 'home':
         navigate('/');
@@ -33,14 +45,22 @@ export default function LabelBottomNavigation() {
     case 'notifications':
         navigate('./notifications');
         break;
-    case 'settings':
-        navigate('./settings');
-        break;
         default:
         break;
   }
+}
 };
-  
+   const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleLogout = () => {
+    alert('Log out successful');
+    navigate('/LogIn');
+    handleClose();
+  };
+
+
 
   return (
 
@@ -84,6 +104,16 @@ export default function LabelBottomNavigation() {
       />
 
     </BottomNavigation>
+
+    <Menu
+    anchorEl={anchorEl}
+    open={menuOpen}
+    onClose={handleClose}
+    anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+    transformOrigin={{ vertical:'bottom', horizontal: 'center' }}
+    >
+      <MenuItem onClick={handleLogout}>Log Out</MenuItem>
+    </Menu>
     </Paper>
   );
 }
