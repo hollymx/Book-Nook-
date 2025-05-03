@@ -1,21 +1,11 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const PORT = 5000;
-const authMiddleware = require('./authMiddleware');
-const mysql = require('mysql2/promise'); 
-const router = express.Router();
+const authMiddleware = require('../middleware/auth');
 require('dotenv').config();
 
-
-// create a mysql connection pool
-const pool = mysql.createPool({
-    host: process.env.db_host,
-    user: process.env.db_user,
-    password: process.env.db_password,
-    database: process.env.db_name,
-});
-
+const router = express.Router();
+const pool = require("../connection");
 const jwt_secret_key = process.env.jwt_key;
 
 // create a JSON web token
@@ -26,10 +16,6 @@ function generateToken(user) {
         { expiresIn: '7 days' }
     );
 }
-
-router.listen(PORT, () => {
-    console.log(`BookNook server is running on port ${PORT}`);
-});
 
 // signing up as a new user
 router.post('/register', async (req, res) => {

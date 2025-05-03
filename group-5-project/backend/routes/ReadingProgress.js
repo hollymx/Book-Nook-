@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const pool = require('../db'); // make sure this points to your mysql2/promise pool
+const pool = require("../connection");
 const authMiddleware = require('../middleware/auth');
 
 // Update reading status (shelf)
-router.put('/books/:bookId/status', authMiddleware, async (req, res) => {
+router.put('/:bookId/status', authMiddleware, async (req, res) => {
   const { bookId } = req.params;
   const { shelf } = req.body;
   const userId = req.user.id;
@@ -27,7 +27,7 @@ router.put('/books/:bookId/status', authMiddleware, async (req, res) => {
 });
 
 // Update progress (page number)
-router.put('/books/:bookId/progress', authMiddleware, async (req, res) => {
+router.put('/:bookId/progress', authMiddleware, async (req, res) => {
   const { bookId } = req.params;
   const { current_page } = req.body;
   const userId = req.user.id;
@@ -46,7 +46,7 @@ router.put('/books/:bookId/progress', authMiddleware, async (req, res) => {
 });
 
 // Log reading session
-router.post('/books/:bookId/log', authMiddleware, async (req, res) => {
+router.post('/:bookId/log', authMiddleware, async (req, res) => {
   const { bookId } = req.params;
   const { pages_read, percent_complete, notes } = req.body;
   const userId = req.user.id;
@@ -65,7 +65,7 @@ router.post('/books/:bookId/log', authMiddleware, async (req, res) => {
 });
 
 // Get reading logs for a book
-router.get('/books/:bookId/logs', authMiddleware, async (req, res) => {
+router.get('/:bookId/logs', authMiddleware, async (req, res) => {
   const { bookId } = req.params;
   const userId = req.user.id;
 
