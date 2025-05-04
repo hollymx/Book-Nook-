@@ -8,10 +8,10 @@ import theme from '../../Components/CustomTheme';
 import ReadingGoalsChart from '../../Components/ReadingGoalsChart';
 import BookCard from '../../Components/BookCard';
 import avatar from '../../Assets/avatar.webp';
-import AddToTBRButton from '../../Components/AddToTBRButton';
 import revengers from '../../Assets/revengers.png';
 import raven from '../../Assets/theraven.png';
 import BookIcon from '@mui/icons-material/MenuBook';
+import ViewTBRButton from '../../Components/ViewTBRButton';
 
 function UserProfile() {
   const user = {
@@ -67,7 +67,7 @@ function UserProfile() {
         {/* Navigation Buttons */}
         <Box display="flex" gap={2} mb={4}>
           <BackButton />
-          <AddToTBRButton />
+          <ViewTBRButton />
         </Box>
 
         {/* Reading Stats */}
@@ -110,8 +110,8 @@ function UserProfile() {
             Account Settings
           </Typography>
           <Box display="flex" gap={2} mt={1}>
-            <MuiButton variant="outlined">Edit Profile</MuiButton>
-            <MuiButton variant="outlined">Change Password</MuiButton>
+            <MuiButton variant="outlined" color="primary">Edit Profile</MuiButton>
+            <MuiButton variant="outlined" color="primary">Change Password</MuiButton>
           </Box>
         </Box>
       </Container>
