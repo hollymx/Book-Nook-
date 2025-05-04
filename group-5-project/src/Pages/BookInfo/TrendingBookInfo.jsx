@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline, } from '@mui/material';
 import BookIcon from '@mui/icons-material/Book';
 import AddToTBRButton from "../../Components/AddToTBRButton";
@@ -14,11 +14,18 @@ import BookSearch from '../../Components/BookSearch';
 function Trending() {
 
     const { id } = useParams();
-    const book = BooksLibrary.find((b) => b.id === parseInt(id));
+    const navigate = useNavigate();
+    const book = BooksLibrary.find((b) => b.id === parseInt(id)); //Parsing through the array in the books library to enable pages to be rendered for each trending book. 
 
     if (!book) {
-        return <Typography variant="h5" align='center'>Book Not Found</Typography>;
+        return (
+        <Typography variant="h5" align='center'>Book Not Found</Typography>
+    );
     }
+
+    const handleAddToTBR = () =>
+        navigate('/tbr', { state: {book} });
+// Adding useNavigate to enable better state handling and to enable the TBR page to use useLocation appropriately
 
 
     return (
@@ -66,7 +73,7 @@ function Trending() {
             <Grid item xs={12} md={3}>
                 <Box display="flex" flexDirection="column" gap={2}>
                     <BackButton />
-                    <AddToTBRButton />
+                    <AddToTBRButton onClick={handleAddToTBR} />
                 </Box>
             </Grid>
 
@@ -75,7 +82,7 @@ function Trending() {
                 component="img"
                 src={book.image}
                 alt={`Cover of ${book.title}`}
-                sx={{ width: '100%', height: '300', objectFit: 'contain', borderRadius: 2 }}
+                sx={{ width: '100%', height: '300px', objectFit: 'contain', borderRadius: 2 }}
                 />
 
             </Grid>

@@ -6,7 +6,7 @@ import {Link} from 'react-router-dom';
 
 function BookCard ({id, title, author, image}) { // Defines bookcard component and accepts props
     return (
-        <Link to={`/book/${id}`} className="book-card-link"> 
+        <Link to={`/trending/${id}`} className="book-card-link"> 
             <div className="book-card">
                 <img src={image} alt={`Cover of ${title}`} className="book-cover" />
                 <div className="book-info">
@@ -21,7 +21,7 @@ function BookCard ({id, title, author, image}) { // Defines bookcard component a
 export default BookCard;
 
 
-/*  <Link to={`/book/${id}`} className="book-card-link">  => Wraps bookcard in clickable link. When clicked, navigates reader to /book/001 based on ID number.
+/*  <Link to={`/trending/${id}`} className="book-card-link">  => Wraps bookcard in clickable link. When clicked, navigates reader to /book/001 based on ID number.
 <div className="book-card"> => Wraps visual card
 
 <div className="book-info"> => Container for the text info: title and author
