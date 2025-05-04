@@ -11,7 +11,8 @@ export default function TBRPage() {
   const { book } = location.state || {}
 
   if (!book) {
-    return <Typography>No book data found.</Typography>
+    return <Typography variant="h4" align="center">No book data found. 
+      Only registered users are able to view their To Be Read List</Typography>
   }
 
   return (
@@ -114,3 +115,4 @@ export default function TBRPage() {
     </Container>
   )
 }
+

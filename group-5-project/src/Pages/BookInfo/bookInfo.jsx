@@ -1,13 +1,13 @@
-import React, {useState} from 'react'
-import {useLocation} from 'react-router-dom'
-import BookSearch from '../../Components/BookSearch'
-import { Container, Typography, Box } from '@mui/material'
-import BookIcon from '@mui/icons-material/Book'
-import BottomNav from '../../Components/BottomNav'
-import SynopsisBox from '../../Components/SynopsisBox'
-import BackButton from '../../Components/BackButton'
-import ReviewBox from '../../Components/ReviewBox'
-import ViewTBRButton from '../../Components/ViewTBRButton'
+import React, {useState} from 'react';
+import {useLocation} from 'react-router-dom';
+import BookSearch from '../../Components/BookSearch';
+import { Container, Typography, Box } from '@mui/material';
+import BookIcon from '@mui/icons-material/Book';
+import BottomNav from '../../Components/BottomNav';
+import SynopsisBox from '../../Components/SynopsisBox';
+import BackButton from '../../Components/BackButton';
+import ReviewBox from '../../Components/ReviewBox';
+import ViewTBRButton from '../../Components/ViewTBRButton';
 
 
 

@@ -5,29 +5,29 @@ import {
 import BaseLayout from "../../Context/BaseLayout";
 import BackButton from '../../Components/BackButton';
 import theme from '../../Components/CustomTheme';
-// import ReadingGoalsChart from '../../Components/ReadingGoalsChart';
+import ReadingGoalsChart from '../../Components/ReadingGoalsChart';
 import BookCard from '../../Components/BookCard';
 import avatar from '../../Assets/avatar.webp';
-import AddToTBRButton from '../../Components/AddToTBRButton';
 import revengers from '../../Assets/revengers.png';
 import raven from '../../Assets/theraven.png';
 import BookIcon from '@mui/icons-material/MenuBook';
+import ViewTBRButton from '../../Components/ViewTBRButton';
 
 function UserProfile() {
   const user = {
-    name: 'Sylus Onychinus',
-    email: 'Sylus.methisto@gmail.com',
+    name: 'Sylus Qin',
+    email: 'Sylus.Qin@onychinus.com',
     totalBooksRead: 15,
     currentlyReading: [
-      { id: 1, title: 'The Revengers', author: 'Anonymous', image: revengers },
-      { id: 2, title: 'The Raven', author: 'Edgar Allen Poe', image: raven },
+      { id: 13, title: 'The Revengers', author: 'Anonymous', image: revengers },
+      { id: 14, title: 'The Raven', author: 'Edgar Allen Poe', image: raven },
     ]
   };
 
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BaseLayout />
+      
 
       <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
         {/* Header */}
@@ -67,19 +67,19 @@ function UserProfile() {
         {/* Navigation Buttons */}
         <Box display="flex" gap={2} mb={4}>
           <BackButton />
-          <AddToTBRButton />
+          <ViewTBRButton book={user.currentlyReading[0]} />
         </Box>
 
         {/* Reading Stats */}
         <Box mb={5}>
-          <Typography variant="h5" gutterBottom>
+          <Typography variant="h3" align='center' gutterBottom>
             Reading Stats
           </Typography>
-          <Typography variant="body1" sx={{ mb: 2 }}>
+          <Typography variant="body1" align='center' sx={{ mb: 2 }}>
             Books Read This Year: <strong>{user.totalBooksRead}</strong>
           </Typography>
 
-          <Typography variant="body1" sx={{ mb: 1 }}>
+          <Typography variant="h3" align='center' sx={{ mb: 1 }}>
             Currently Reading:
           </Typography>
           <Grid container spacing={2}>
@@ -97,21 +97,21 @@ function UserProfile() {
         </Box>
 
         {/* Goals Chart */}
-       {/* <Box mb={5}>
-          <Typography variant="h5" gutterBottom>
+        <Box mb={5}>
+          <Typography variant="h5" align='center' gutterBottom>
             Annual Reading Goals
           </Typography>
           <ReadingGoalsChart />
-        </Box> */}
+        </Box> 
 
         {/* Settings */}
         <Box>
           <Typography variant="h5" gutterBottom>
-            Account Settings
+            Account Settings: Coming Soon
           </Typography>
           <Box display="flex" gap={2} mt={1}>
-            <MuiButton variant="outlined">Edit Profile</MuiButton>
-            <MuiButton variant="outlined">Change Password</MuiButton>
+            <MuiButton variant="outlined" color="primary">Edit Profile</MuiButton>
+            <MuiButton variant="outlined" color="primary">Change Password</MuiButton>
           </Box>
         </Box>
       </Container>
@@ -120,3 +120,5 @@ function UserProfile() {
 }
 
 export default UserProfile;
+
+// <BaseLayout />
