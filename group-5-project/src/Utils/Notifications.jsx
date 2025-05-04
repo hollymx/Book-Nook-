@@ -15,6 +15,7 @@ function Notifications() {
         "Start Conversations: Discuss your Favourite Books",
         "Read Your Books On The App",
         "Download the BookNook Mobile App",
+        "More Profile Customisation Features"
     ];
 
     return (

@@ -107,7 +107,7 @@ function UserProfile() {
         {/* Settings */}
         <Box>
           <Typography variant="h5" gutterBottom>
-            Account Settings
+            Account Settings: Coming Soon
           </Typography>
           <Box display="flex" gap={2} mt={1}>
             <MuiButton variant="outlined" color="primary">Edit Profile</MuiButton>
