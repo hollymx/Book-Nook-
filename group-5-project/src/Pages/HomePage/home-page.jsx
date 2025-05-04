@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Box, Grid, Container, Typography, ThemeProvider, CssBaseline, IconButton } from '@mui/material';
 import BookIcon from '@mui/icons-material/Book';
 import BookCard from '../../Components/BookCard';
@@ -19,49 +19,51 @@ function HomePage() {
         <Container maxWidth="lg" sx={{ paddingTop: 4 }}>
       <Box
       sx={{
-        display: 'flex',
-        textAlign: 'left',
-        padding: '1rem',
-        borderRadius: '10px',
-        textAlign: 'left',
-        marginBottom: '2rem',
-        flexDirection: 'row',
-        alignItems: 'center',
-      }}
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3,
+         }}
       >
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
         <BookIcon sx={{ fontSize: 50, marginRight: 2, color: '#6eb177' }} />
         <Typography
         variant="h2"
         sx={{
         borderBottom: '4px solid #6eb177',
           paddingBottom: '4px',
-          width: '100%'
         }}
         >
           BookNook
           </Typography>
       </Box>
-      </Container>
-
-      <Box sx={{ pb: 8 }}>
-
-        <Box sx={{
-            position: 'absolute',
-            top: '16px',
-            right: '16px',
-            display: 'flex',
-            gap: 2,
-        }}
+      
+       {/* Login/SignUp Button */}
+      <Box sx={{ display: 'flex', gap: 2 }}>
+        <IconButton
+        sx={{ color: '#6eb177' }}
+        component={Link}
+        to="/LogIn"
+        title="Login"
         >
-            <IconButton sx={{color: '#6eb177'}} component={Link} to="/logIn" title="Login">
-             <LoginIcon />
-            </IconButton>
-            <IconButton sx={{color: '#6eb177'}} component={Link} to="/signUp" title="Signup">
-                <PersonAddIcon />
-            </IconButton>
-</Box>
+            <LoginIcon />
+        </IconButton>
+
+        <IconButton
+        sx= {{ color: '#6eb177' }}
+        component={Link}
+        to="/signUp"
+        title="Sign Up"
+        >
+            <PersonAddIcon />
+        </IconButton>
+        </Box>
+        </Box>
+        </Container>
+
+        {/* Main Content */}
+
+        <Box sx={{ pb: 8 }}>
+
 <Box sx={{width: '100%', display: 'flex', justifyContent: 'center'}}>
-    <Box sx={{width:'850px'}}>
+    <Box sx={{width:'850px', maxWidth: '100% '}}>
         <BookSearch />
     </Box>
 </Box>
@@ -113,3 +115,51 @@ function HomePage() {
 }
 
 export default HomePage;
+
+{/*}
+ <Box
+      sx={{
+        display: 'flex',
+        textAlign: 'left',
+        padding: '1rem',
+        borderRadius: '10px',
+        textAlign: 'left',
+        marginBottom: '2rem',
+        flexDirection: 'row',
+        alignItems: 'center',
+      }}
+      > Prev code from just under CSS baseline component
+
+<BookIcon sx={{ fontSize: 50, marginRight: 2, color: '#6eb177' }} />
+        <Typography
+        variant="h2"
+        sx={{
+        borderBottom: '4px solid #6eb177',
+          paddingBottom: '4px',
+          width: '100%'
+        }}
+        > 
+
+<Box sx={{
+            position: 'absolute',
+            top: '16px',
+            right: '16px',
+            display: 'flex',
+            gap: 2,
+        }}
+        >  Prev Styling for log in buttons
+            <Box sx={{
+            position: 'absolute',
+            top: '16px',
+            right: '16px',
+            display: 'flex',
+            gap: 2,
+        }}
+        >
+            <IconButton sx={{color: '#6eb177'}} component={Link} to="/logIn" title="Login">
+             <LoginIcon />
+            </IconButton>
+            <IconButton sx={{color: '#6eb177'}} component={Link} to="/signUp" title="Signup">
+                <PersonAddIcon />
+            </IconButton>
+</Box> */}
