@@ -10,6 +10,7 @@ import TBRPage from "./Pages/TBR/tbr";
 
 import UserProfile from "./Pages/UserProfile/profile";
 import BookInfoPage from "./Pages/BookInfo/bookInfo";
+import Notifications from "./Utils/Notifications";
 
 
 
@@ -26,6 +27,7 @@ function App() {
         <Route path="/search-results" element={<SearchResultsPage />} />
         <Route path="/profile" element={<UserProfile />} />
         <Route path="/trending/:id" element={<Trending />} />
+        <Route path="/notifications" element={<Notifications />} />
 
         <Route element={<BaseLayout />}>
         <Route path="/bookInfo" element={<BookInfoPage />} />
