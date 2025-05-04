@@ -1,8 +1,24 @@
 # 📚 Group 5 Full-Stack Project – Reading & Book Tracker
 
-BookNook is a personalised reading and book tracker, designed to help you find new books, monitor your reading progress, and meet your reading goals. This API will help you sign up, login, add to your TBR, add reviews, and update your reading progress.
+BookNook is a personalised reading and book tracker, designed to help you find new books, monitor your reading progress, and meet your reading goals. This API will help you sign up, login, add books to your To Be Read list (TBR), add reviews, and update your reading progress.
 You will need to have downloaded MySQL, Node.js and Postman for testing.
+
 First, clone the repository and run the SQL file. 
+
+For the Front End, this was made using React. React was installed using the following command:
+
+- We created a new folder called Group-5-Project. We then navigated to this folder and in the terminal, we wrote: npx create-react-app group-5-project. We then organised our project structure, by having a clearly defined folder structure. The backend work including testing, SQL database is located in the back end folder. The front end portion of the app is located in the src folder. We have used index.jsx for global purposes includes developing a custom theme to ensure a cohesive design throughout the app. The App.jsx is where our app routes are located in order for users to navigate across the user interface. 
+
+
+During the creation process of our app project, we used a combination of external APIs such as Google Fonts and Google books. We also used MUI components to assist with our work. The Google Fonts has been imported into the index.html file and then used in the global custom theme.js file in the components folder.
+
+In order to run the app, please ensure you have the following modules and dependencies installed:
+- npm install react-chartjs-2
+- npm install lucide-react
+- npm install @mui/icons-material
+- npm install react-router-dom
+- npm install @mui/material @emotion/react @emotion/styled
+
 
 Use npm install to ensure you have the following packages installed:
 express mysql2 dotenv cors jsonwebtoken bcryptjs
@@ -180,7 +196,7 @@ A reading and book tracker web application that provides **insightful recommenda
 | Feature planning    | ✅     |
 | Member intros       | ✅     |
 | Frontend dev start  | ✅     |  
-| Backend dev start   | ⏳     |
+| Backend dev start   | ✅     |
 | Database schema     | ✅     |
 
 ---
