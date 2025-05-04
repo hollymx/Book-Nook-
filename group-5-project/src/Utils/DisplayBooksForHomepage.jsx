@@ -12,6 +12,10 @@ import shatterMe from '../Assets/shatter.png';
 import runWild from '../Assets/wild.png';
 import revengers from '../Assets/revengers.png';
 import raven from '../Assets/theraven.png';
+import serpent from '../Assets/serpent.png';
+import things from '../Assets/things.png';
+import acotar from '../Assets/acotar.png';
+import theory from '../Assets/theory.png';
 
 const BooksLibrary = [
     {id: 1, title: 'Onyx Storm', author: 'Rebecca Yarros', image: onyxStormCover, synopsis: 'After nearly eighteen months at Basgiath War College, Violet Sorrengail knows theres no more time for lessons. No more time for uncertainty. Because the battle has truly begun, and with enemies closing in from outside their walls and within their ranks, its impossible to know who to trust. Now Violet must journey beyond the failing Aretian wards to seek allies from unfamiliar lands to stand with Navarre. The trip will test every bit of her wit, luck, and strength, but she will do anything to save what she loves - her dragons, her family, her home, and him. Even if it means keeping a secret so big, it could destroy everything. They need an army. They need power. They need magic. And they need the one thing only Violet can find - the truth. But a storm is coming... and not everyone can survive its wrath.' },
@@ -28,6 +32,12 @@ const BooksLibrary = [
     {id: 12, title: 'Run Wild', author: 'Wu Zhe', image: runWild, synopsis: 'In this novel series originally released in Chinese—and which inspired a number of multimedia adaptations—two disaffected young men stuck in a run-down city discover that everything changes once they find each other. Seventeen-year-old Jiang Cheng is cast aside by his adoptive parents and sent to a desolate northern town to live with his gambling-obsessed, deadbeat father. Arriving with just a suitcase, a pack of cigarettes, and a looming sense of dread over his uncertain future, he steps off the train and into a bleak, rundown place far from everything he knows. There, he meets Gu Miao, a quiet, troubled girl, and her brother Gu Fei, a boy his age with musical notes shaved into his hair. Disenchanted with life, Jiang Cheng and Gu Fei are reluctant to connect, but fate—and Gu Miao—have other plans. In this frigid snow-covered town, hope seems frozen in time, yet the unexpected bond between Jiang Cheng and Gu Fei might prove to be the warmth they both desperately need.'},
     { id: 13, title: 'The Revengers', author: 'Anonymous', image: revengers, synopsis: 'Vindice, the play’s protagonist, appears on stage holding skull of his deceased fiancée, Gloriana, who was killed nearly ten years ago by the Duke as punishment for refusing his advances. As the Duke and his entourage pass by, Vindice vows from the shadows to take his revenge.'},
     { id: 14, title: 'The Raven', author: 'Edgar Allen Poe', image: raven, synopsis: '"The Raven" by Edgar Allan Poe is a dark and mysterious poem that explores themes of loss, despair, and undying devotion. The narrator converses with a raven that visits him, symbolizing his grief over the loss of his beloved Lenore'},
+    { id: 15, title: 'The Serpent', author: 'Carissa Broadbent', image: serpent, synopsis: 'Oraya, the adopted human daughter of the Nightborn vampire king, has spent her life training to win the Kejari — a deadly competition held by the goddess of death. To survive, she must team up with a mysterious, brooding vampire named Raihn. But in a world where betrayal is survival, trusting him could be her greatest mistake.'},
+    {id: 16, title: 'Things We Never', author: 'Lucy Score', image: things, synopsis: 'Naomi wasn not just running away from her wedding. She was running toward a fresh start — until her twin sister stole her car, her money, and left her with a niece she didn’t know she had. Enter Knox, the grumpy small-town barber who does not do drama or high-maintenance women — until Naomi crashes into his life.'},
+    {id: 17, title: 'ACOTAR', author: 'Sarah J Maas', image: acotar, synopsis: 'When nineteen-year-old Feyre kills a wolf in the woods, a beast-like creature demands retribution. She’s taken to the magical land of Prythian, where she discovers her captor is Tamlin — a powerful, immortal fae lord. As she falls for him, a greater danger looms, threatening both their worlds.' },
+    {id: 18, title: 'Love Theoretically', author: 'Ali Hazelwood', image: theory, synopsis: 'Elsie Hannaway is a theoretical physicist — and part-time fake girlfriend to pay the bills. When she interviews for her dream academic position, she runs into Jack Smith, the cold, infuriating experimental physicist who once ruined her mentor’s career... and now might ruin her heart.' },
+
+
 
 
 ];
