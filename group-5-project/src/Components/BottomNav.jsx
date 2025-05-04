@@ -39,7 +39,7 @@ export default function LabelBottomNavigation() {
         navigate('/profile');
         break;
     case 'favorites':
-        navigate('./TbrPage');
+        navigate('./tbr');
         break;
     case 'home':
         navigate('/');
