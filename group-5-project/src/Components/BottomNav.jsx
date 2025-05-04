@@ -19,7 +19,7 @@ export default function LabelBottomNavigation() {
   const navigate = useNavigate();
 
   const [anchorEl, setAnchorEl] = useState(null);
-  const menuOpen = Boolean(anchorEl);
+  const menuOpen = Boolean(anchorEl); 
 
   // Anchor for drop down menu
 
@@ -28,7 +28,7 @@ export default function LabelBottomNavigation() {
     if (newValue === 'settings') {
       setAnchorEl(event.currentTarget);
     } else {
-    setValue(newValue); // Opens the menu instead of navigating. 
+    setValue(newValue); // Opens the settings menu instead of navigating. 
 
   
 
@@ -55,7 +55,7 @@ export default function LabelBottomNavigation() {
 };
    const handleClose = () => {
     setAnchorEl(null);
-  };
+  }; 
 
   const handleLogout = () => {
     alert('Log out successful');
