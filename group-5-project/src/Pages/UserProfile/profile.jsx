@@ -67,7 +67,7 @@ function UserProfile() {
         {/* Navigation Buttons */}
         <Box display="flex" gap={2} mb={4}>
           <BackButton />
-          <ViewTBRButton />
+          <ViewTBRButton book={user.currentlyReading[0]} />
         </Box>
 
         {/* Reading Stats */}
