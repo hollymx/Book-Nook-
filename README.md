@@ -19,6 +19,25 @@ In order to run the app, please ensure you have the following modules and depend
 - npm install react-router-dom
 - npm install @mui/material @emotion/react @emotion/styled
 
+Backend Setup
+Start by cloning the repository to your local machine:
+git clone https://github.com/laura-ashli7/CFG-Group-5-Project.git
+Install any dependencies:
+npm install
+Install Node Packages
+- npm install express mysql2 dotenv cors react-chartjs-2 chart.js
+- This will install all the required packages in package.json
+- Express for routing
+- MySql2 for database connection
+- Dotenv to load environment variables
+- CORS for cross-origin requests
+Set up the database:
+Create a MySQL database named booknook.
+Run the schema SQL script
+Ensure .env credentials match the local DB.
+Start the server:
+npm start
+
 
 Use npm install to ensure you have the following packages installed:
 express mysql2 dotenv cors jsonwebtoken bcryptjs
