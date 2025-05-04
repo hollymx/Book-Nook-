@@ -19,8 +19,8 @@ function UserProfile() {
     email: 'Sylus.Qin@onychinus.com',
     totalBooksRead: 15,
     currentlyReading: [
-      { id: 1, title: 'The Revengers', author: 'Anonymous', image: revengers },
-      { id: 2, title: 'The Raven', author: 'Edgar Allen Poe', image: raven },
+      { id: 13, title: 'The Revengers', author: 'Anonymous', image: revengers },
+      { id: 14, title: 'The Raven', author: 'Edgar Allen Poe', image: raven },
     ]
   };
 
