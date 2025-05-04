@@ -82,7 +82,7 @@ export default function SearchPage() {
           <div key={book.id}>
             <p>{book.volumeInfo.authors ? book.volumeInfo.authors.join(', ') : 'Unknown author'}</p>
             <Link
-            to="/book-info"
+            to="/bookInfo"
             state={{book}}
             style={{textDecoration: 'none', color: 'inherit'}}>
             <Typography variant="h5" sx={{cursor: 'pointer'}}>{book.volumeInfo.title}</Typography>
